@@ -569,35 +569,16 @@ grant execute on function public.delete_my_account() to authenticated;`;
       return new Date(year, month-1, day, hour, minute || 0, 0, 0);
     };
     const fmtDate = (date, options) => new Intl.DateTimeFormat(lang === "pt" ? "pt-BR" : "en-US", options).format(date);
-    const loadEvents = (storageKey = "momento-events", seedDemo = true) => {
+    const loadEvents = (storageKey = "momento-events") => {
       try {
-        const stored = JSON.parse(localStorage.getItem(storageKey) || "null");
-        if (Array.isArray(stored)) return stored;
+        const stored = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        return Array.isArray(stored) ? stored : [];
       } catch (error) {
         console.error(`Could not read saved events from ${storageKey}:`, error);
+        return [];
       }
-      if (!seedDemo) return [];
-      const now = new Date();
-      const tomorrow = new Date(now); tomorrow.setDate(now.getDate()+5); tomorrow.setHours(0,0,0,0);
-      const newYear = new Date(now.getFullYear()+(now.getMonth()===0 && now.getDate()===1 ? 0 : 1), 0, 1, 0, 0);
-      const trip = new Date(tomorrow); trip.setDate(tomorrow.getDate()+22); trip.setHours(17,40);
-      const birthday = new Date(now); birthday.setDate(now.getDate()+80); birthday.setHours(0,0,0,0);
-      const past = new Date(now); past.setDate(now.getDate()-4); past.setHours(9,0,0,0);
-      const seeds = [
-        ["Natal",tomorrow,"🎄",palette[0],"holiday",false,true,"never"],
-        ["Ano Novo",newYear,"🎆",palette[3],"holiday",false,false,"yearly"],
-        ["Intercâmbio",trip,"✈️",palette[3],"travel",false,false,"never"],
-        ["Meu aniversário",birthday,"🎂",palette[0],"birthday",false,true,"yearly"],
-        ["Reunião importante",past,"⭐",palette[5],"other",false,false,"never"]
-      ].map(([name,date,emoji,color,category,pinned,favorite,repeat]) => ({
-        id:crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
-        name, date:localDate(date), time:`${String(date.getHours()).padStart(2,"0")}:${String(date.getMinutes()).padStart(2,"0")}`,
-        emoji,color,category,pinned,favorite,repeat,reminder:"none",createdAt:now.toISOString()
-      }));
-      localStorage.setItem(storageKey, JSON.stringify(seeds));
-      return seeds;
     };
-    let events = loadEvents(session?.user?.id ? accountEventsKey(session.user.id) : "momento-events", !session?.user?.id);
+    let events = loadEvents(session?.user?.id ? accountEventsKey(session.user.id) : "momento-events");
     function saveEvents() { localStorage.setItem(eventsStorageKey(), JSON.stringify(events)); }
     function mergeEvents(...eventLists) {
       const merged = new Map();
@@ -687,7 +668,7 @@ grant execute on function public.delete_my_account() to authenticated;`;
     async function syncAccountEvents(includeGuestEvents = false) {
       if (!session?.user?.id) throw new Error(t("authConfigNeeded"));
       const cachedEvents = events;
-      const guestEvents = includeGuestEvents ? loadEvents("momento-events", false) : [];
+      const guestEvents = includeGuestEvents ? loadEvents("momento-events") : [];
       const remoteEvents = await fetchAccountEvents();
       events = mergeEvents(remoteEvents, cachedEvents, guestEvents);
       saveEvents();
@@ -1006,7 +987,7 @@ grant execute on function public.delete_my_account() to authenticated;`;
             return;
           }
           storeSession(result);
-          events=loadEvents(accountEventsKey(session.user.id),false);
+          events=loadEvents(accountEventsKey(session.user.id));
           try {
             await syncAccountEvents(true);
             showToast(authMode==="signup"?t("signupSuccess"):t("loginSuccess"));
@@ -1045,7 +1026,7 @@ grant execute on function public.delete_my_account() to authenticated;`;
           localStorage.removeItem(`momento-last-sync:${userId}`);
           localStorage.removeItem("momento-auth-session");
           session=null;
-          events=loadEvents("momento-events",false);
+          events=loadEvents("momento-events");
           selectedId=events[0]?.id || null;
           navigateHome();
           showToast(t("accountDeleted"));
@@ -1066,7 +1047,7 @@ grant execute on function public.delete_my_account() to authenticated;`;
         }
         session=null;
         localStorage.removeItem("momento-auth-session");
-        events=loadEvents("momento-events",false);
+        events=loadEvents("momento-events");
         render(); renderAccountPage();
         showToast(signOutError?`${t("authError")} ${signOutError.message}`:t("accountLoggedOut"));
       });
