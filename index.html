@@ -48,6 +48,9 @@
     .top-actions { display:flex; align-items:center; gap:10px; }
     .icon-button, .language-select { border:1px solid var(--line); background:var(--surface); border-radius:14px; padding:10px 13px; }
     .icon-button { cursor:pointer; font-size:17px; }
+    .top-icon { position:relative; }
+    .notification-badge { position:absolute; top:-5px; right:-5px; display:none; min-width:17px; height:17px; padding:0 4px; border:2px solid var(--bg); border-radius:999px; background:var(--danger); color:white; font-size:10px; line-height:13px; text-align:center; }
+    .notification-badge.show { display:block; }
     .icon-button.active { color:var(--blue); border-color:var(--blue); }
     .language-select { color:var(--text); cursor:pointer; }
     .layout { display:grid; grid-template-columns:minmax(0, 1fr); gap:26px; align-items:start; }
@@ -75,6 +78,30 @@
     .info-section ul { padding-left:21px; margin:12px 0 0; }
     .info-section li + li { margin-top:6px; }
     .version-badge { display:inline-block; margin-top:12px; padding:5px 10px; border-radius:999px; background:var(--blue); color:white; font-size:13px; font-weight:800; }
+    .info-status { display:flex; align-items:center; gap:10px; margin:0 0 16px; padding:12px 14px; border-radius:14px; background:var(--surface-2); color:var(--text); font-weight:700; }
+    .info-status.available { background:rgba(75,140,255,.16); color:var(--blue); }
+    .update-card, .notice-card, .admin-card { padding:20px; border:1px solid var(--line); border-radius:19px; background:var(--surface); }
+    .update-card h2, .notice-card h2, .admin-card h2 { margin:0; font-size:20px; }
+    .update-card p, .notice-card p, .admin-card p { color:var(--muted); line-height:1.55; }
+    .update-version { display:inline-block; margin:13px 0 8px; padding:6px 11px; border-radius:999px; background:var(--blue); color:white; font-size:13px; font-weight:800; }
+    .update-notes { margin:12px 0 18px; padding-left:21px; color:var(--muted); line-height:1.55; }
+    .update-notes li + li { margin-top:5px; }
+    .update-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+    .notice-card + .notice-card { margin-top:14px; }
+    .notice-date { display:block; margin-top:12px; color:var(--muted); font-size:12px; }
+    .admin-card + .admin-card { margin-top:14px; }
+    .admin-card form { margin-top:15px; }
+    .admin-card textarea { width:100%; min-height:110px; resize:vertical; border:1px solid var(--line); border-radius:13px; background:var(--surface-2); color:var(--text); padding:12px 13px; font:inherit; }
+    .admin-link { width:100%; margin-top:18px; padding:12px 0; border:0; background:transparent; color:var(--muted); text-align:center; font-size:13px; cursor:pointer; text-decoration:underline; }
+    .update-overlay { position:fixed; z-index:20; inset:0; display:none; place-items:center; padding:24px; background:rgba(7,8,12,.94); backdrop-filter:blur(12px); }
+    .update-overlay.open { display:grid; }
+    .update-overlay-content { width:min(420px,100%); text-align:center; }
+    .update-overlay-icon { display:grid; place-items:center; width:74px; height:74px; margin:0 auto 22px; border-radius:24px; background:var(--blue); color:white; font-size:38px; box-shadow:0 15px 45px #4b8cff55; animation:update-pulse 1.2s ease-in-out infinite; }
+    .update-overlay h2 { margin:0; font-size:26px; }
+    .update-overlay p { margin:8px 0 20px; color:var(--muted); }
+    .update-progress { height:8px; overflow:hidden; border-radius:999px; background:rgba(255,255,255,.12); }
+    .update-progress-fill { width:0; height:100%; border-radius:inherit; background:var(--blue); transition-property:width; transition-timing-function:linear; }
+    @keyframes update-pulse { 50% { transform:scale(1.07); } }
     .account-panel { padding:28px; min-height:calc(100vh - 145px); }
     .account-heading { display:flex; align-items:center; gap:15px; margin-bottom:24px; }
     .account-heading h1 { font-size:30px; }
@@ -282,6 +309,8 @@
     @media (max-width: 560px) {
       .app { padding:17px 14px 90px; }
       .topbar { margin-bottom:23px; }
+      .top-actions { gap:6px; }
+      .top-actions .icon-button { padding:8px 10px; border-radius:12px; font-size:15px; }
       .brand-sub { display:none; }
       .list-panel { padding:21px 16px; border-radius:23px; }
       .section-heading { align-items:center; }
@@ -323,6 +352,8 @@
         <div><div class="brand-name">momento</div><div class="brand-sub" data-i18n="brandSubtitle">Seus momentos importantes</div></div>
       </div>
       <div class="top-actions">
+        <button class="icon-button top-icon" id="updatesTop" data-i18n-title="updates" title="Atualizações" aria-label="Atualizações">↻</button>
+        <button class="icon-button top-icon" id="notificationsTop" data-i18n-title="notifications" title="Notificações" aria-label="Notificações">🔔<span class="notification-badge" id="notificationBadge">0</span></button>
         <button class="icon-button" id="settingsTop" data-i18n-title="settings" title="Configurações" aria-label="Configurações">⚙</button>
       </div>
     </header>
@@ -403,6 +434,14 @@
     </section>
   </div>
   <div class="toaster" id="toast" role="status"></div>
+  <div class="update-overlay" id="updateOverlay" role="status" aria-live="polite">
+    <div class="update-overlay-content">
+      <div class="update-overlay-icon" aria-hidden="true">↻</div>
+      <h2 id="updateOverlayTitle">Baixando atualização...</h2>
+      <p id="updateOverlayDetail">Preparando o arquivo da nova versão.</p>
+      <div class="update-progress"><div class="update-progress-fill" id="updateProgressFill"></div></div>
+    </div>
+  </div>
   <script>
     const translations = {
       pt: {
@@ -417,6 +456,18 @@
       addEvent:"Adicionar evento",
       settings:"Configurações",cloudAccount:"CONTA NA NUVEM",appearance:"APARÊNCIA",languageLabel:"IDIOMA",
       about:"Sobre o app",
+      updates:"Atualizações",notifications:"Notificações",adminArea:"Área administrativa",
+      updateAvailable:"Uma nova versão está disponível.",updateCurrent:"Você está usando a versão atual.",updateLoading:"Verificando atualizações...",updateError:"Não foi possível verificar atualizações.",
+      currentVersion:"Versão atual",latestVersion:"Versão disponível",downloadInstall:"Baixar e instalar",
+      updateDownload:"Baixando atualização...",updateDownloadDetail:"Preparando o arquivo da nova versão.",
+      updateInstall:"Instalando atualização...",updateInstallDetail:"Aplicando a nova versão ao app.",
+      updateRestart:"Reiniciando app...",updateRestartDetail:"O Momento será aberto novamente em instantes.",
+      updateFailed:"Não foi possível baixar a atualização.",updateNoNotes:"Nenhuma nota foi publicada para esta versão.",
+      noNotifications:"Nenhum aviso publicado.",notificationsLoading:"Carregando avisos...",
+      adminLogin:"Acesso administrativo",adminLoginInfo:"Entre com uma conta autorizada como administradora.",
+      adminDenied:"Esta conta não tem acesso administrativo.",adminChecking:"Verificando permissões...",
+      publishUpdate:"Publicar atualização",publishNotice:"Publicar aviso",version:"Versão",notes:"O que mudou",downloadUrl:"URL do arquivo no GitHub Pages",
+      noticeTitle:"Título do aviso",noticeMessage:"Mensagem",activeNotice:"Aviso ativo",published:"Publicado.",adminError:"Não foi possível publicar.",
       aboutSection:"Sobre o app",aboutDescription:"O Momento ajuda você a acompanhar datas importantes de um jeito simples. Veja quanto falta para um evento ou quanto tempo já passou desde que ele aconteceu.",
       aboutFeatureCountdown:"Acompanhe contagens regressivas e progressivas para seus eventos.",
       aboutFeatureCustomize:"Personalize eventos com emoji, cor, categoria, favoritos e repetição anual.",
@@ -428,17 +479,21 @@
       privacyControl:"A criação de conta é opcional. Você pode sair ou solicitar a exclusão da conta e dos eventos na nuvem pelas Configurações.",
       versionSection:"Versão do app",versionCurrent:"Versão atual",
       versionIntro:"V1.0.0 — lançamento inicial do Momento.",
+      versionIntroV1_1:"V1.1.0 — atualizações, notificações e área administrativa.",
       versionNoteEvents:"Criação e organização de eventos com contagem regressiva e progressiva.",
       versionNoteCustomize:"Personalização com emoji, cores, categorias, favoritos e repetição anual.",
       versionNoteAccounts:"Conta opcional e sincronização de eventos na nuvem.",
       versionNoteSettings:"Configurações de idioma em português/inglês e tema claro/escuro.",
+      versionNoteUpdates:"Aba de atualizações com download e instalação da nova versão.",
+      versionNoteNotifications:"Aba de notificações com avisos publicados.",
+      versionNoteAdmin:"Área administrativa protegida para publicar atualizações e avisos.",
       saveEventsPromptTitle:"Não perca seus eventos",saveEventsPrompt:"Faça login ou cadastre-se para não perder seus eventos.",
       notNow:"Agora não",loginOrSignup:"Fazer Login/Cadastre-se",login:"Fazer login",signup:"Criar conta",
       cloudSetup:"Sincronização na nuvem",cloudSetupInfo:"O projeto Supabase já está configurado. Você pode alterar os dados abaixo.",
       createSupabaseProject:"Criar projeto Supabase",
       projectUrl:"URL do projeto Supabase",publicKey:"Chave pública (anon/publishable)",saveConfig:"Salvar configuração",
       hostingNote:"Para autenticar, publique o app em HTTPS ou rode em localhost. No Supabase, configure o endereço do app nas URLs permitidas de autenticação.",
-      databaseSetup:"Configuração do banco (uma vez)",databaseInfo:"No painel Supabase, abra SQL Editor e execute este SQL para criar a tabela privada de eventos:",
+      databaseSetup:"Configuração do banco (uma vez)",databaseInfo:"No painel Supabase, abra SQL Editor e execute este SQL para criar as tabelas privadas de eventos, atualizações e avisos:",
       connectedAs:"Conectado como",eventsSynced:"Seus eventos são sincronizados com sua conta.",syncNow:"Sincronizar agora",logout:"Sair da conta",
       email:"E-mail",password:"Senha",authConfigNeeded:"Configure a conexão Supabase na seção abaixo antes de entrar.",
       syncedNow:"Sincronizado · agora",notConnected:"Entre na sua conta para sincronizar eventos.",
@@ -458,6 +513,18 @@
       addEvent:"Add event",
       settings:"Settings",cloudAccount:"CLOUD ACCOUNT",appearance:"APPEARANCE",languageLabel:"LANGUAGE",
       about:"About the app",
+      updates:"Updates",notifications:"Notifications",adminArea:"Admin area",
+      updateAvailable:"A new version is available.",updateCurrent:"You are using the current version.",updateLoading:"Checking for updates...",updateError:"Could not check for updates.",
+      currentVersion:"Current version",latestVersion:"Available version",downloadInstall:"Download and install",
+      updateDownload:"Downloading update...",updateDownloadDetail:"Preparing the new app version.",
+      updateInstall:"Installing update...",updateInstallDetail:"Applying the new version to the app.",
+      updateRestart:"Restarting app...",updateRestartDetail:"Momento will open again in a moment.",
+      updateFailed:"Could not download the update.",updateNoNotes:"No release notes were published for this version.",
+      noNotifications:"No notices have been published.",notificationsLoading:"Loading notices...",
+      adminLogin:"Admin access",adminLoginInfo:"Sign in with an account authorized as an administrator.",
+      adminDenied:"This account does not have administrator access.",adminChecking:"Checking permissions...",
+      publishUpdate:"Publish update",publishNotice:"Publish notice",version:"Version",notes:"What changed",downloadUrl:"GitHub Pages file URL",
+      noticeTitle:"Notice title",noticeMessage:"Message",activeNotice:"Active notice",published:"Published.",adminError:"Could not publish.",
       aboutSection:"About the app",aboutDescription:"Momento helps you keep track of important dates in a simple way. See how long until an event or how much time has passed since it happened.",
       aboutFeatureCountdown:"Track countdowns and elapsed time for your events.",
       aboutFeatureCustomize:"Customize events with emojis, colors, categories, favorites, and yearly repeats.",
@@ -469,17 +536,21 @@
       privacyControl:"An account is optional. You can sign out or request deletion of your account and cloud events in Settings.",
       versionSection:"App version",versionCurrent:"Current version",
       versionIntro:"V1.0.0 — initial release of Momento.",
+      versionIntroV1_1:"V1.1.0 — updates, notifications, and admin area.",
       versionNoteEvents:"Create and organize events with countdowns and elapsed-time tracking.",
       versionNoteCustomize:"Customize with emojis, colors, categories, favorites, and yearly repeats.",
       versionNoteAccounts:"Optional account and cloud event syncing.",
       versionNoteSettings:"Portuguese/English language settings and light/dark themes.",
+      versionNoteUpdates:"Updates tab with download and installation of the new version.",
+      versionNoteNotifications:"Notifications tab with published notices.",
+      versionNoteAdmin:"Protected admin area for publishing updates and notices.",
       saveEventsPromptTitle:"Keep your events safe",saveEventsPrompt:"Log in or create an account so you don't lose your events.",
       notNow:"Not now",loginOrSignup:"Log In / Sign Up",login:"Log in",signup:"Create account",
       cloudSetup:"Cloud sync",cloudSetupInfo:"The Supabase project is configured. You can change its settings below.",
       createSupabaseProject:"Create a Supabase project",
       projectUrl:"Supabase project URL",publicKey:"Public key (anon/publishable)",saveConfig:"Save configuration",
       hostingNote:"Authentication requires HTTPS hosting or localhost. Add your app URL to the allowed authentication URLs in Supabase.",
-      databaseSetup:"Database setup (one time)",databaseInfo:"In your Supabase dashboard, open SQL Editor and run this SQL to create a private events table:",
+      databaseSetup:"Database setup (one time)",databaseInfo:"In your Supabase dashboard, open SQL Editor and run this SQL to create private event, update, and notice tables:",
       connectedAs:"Signed in as",eventsSynced:"Your events sync with your account.",syncNow:"Sync now",logout:"Log out",
       email:"Email",password:"Password",authConfigNeeded:"Configure your Supabase connection in the section below before signing in.",
       syncedNow:"Synced · just now",notConnected:"Sign in to sync your events.",
@@ -509,6 +580,13 @@
     let selectedCategory = "other";
     let sortAscending = true;
     let toastTimer;
+    const APP_VERSION = localStorage.getItem("momento-installed-version") || "1.0.0";
+    const UPDATE_MANIFEST_URL = "./update.json";
+    let latestUpdate = undefined;
+    let activeNotices = [];
+    let updateLoadError = false;
+    let adminStatus = "unknown";
+    let adminCheckPending = false;
     const $ = (selector) => document.querySelector(selector);
     const t = (key) => translations[lang][key] || key;
     const safeText = (value) => String(value).replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -539,7 +617,109 @@ end;
 $function$;
 
 revoke all on function public.delete_my_account() from public, anon;
-grant execute on function public.delete_my_account() to authenticated;`;
+grant execute on function public.delete_my_account() to authenticated;
+
+create table if not exists public.momento_admins (
+  user_id uuid primary key references auth.users(id) on delete cascade
+);
+
+create table if not exists public.momento_updates (
+  version text primary key,
+  notes text not null default '',
+  download_url text not null,
+  published_at timestamptz not null default now()
+);
+
+create table if not exists public.momento_notices (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  message text not null,
+  active boolean not null default true,
+  published_at timestamptz not null default now()
+);
+
+alter table public.momento_admins enable row level security;
+alter table public.momento_updates enable row level security;
+alter table public.momento_notices enable row level security;
+
+grant select on public.momento_updates to anon, authenticated;
+grant select on public.momento_notices to anon, authenticated;
+
+drop policy if exists "Public reads updates" on public.momento_updates;
+create policy "Public reads updates"
+  on public.momento_updates for select to anon, authenticated using (true);
+
+drop policy if exists "Public reads active notices" on public.momento_notices;
+create policy "Public reads active notices"
+  on public.momento_notices for select to anon, authenticated
+  using (active = true);
+
+create or replace function public.momento_is_admin()
+returns boolean
+language sql
+security definer
+set search_path = ''
+as $function$
+  select exists (
+    select 1 from public.momento_admins
+    where user_id = auth.uid()
+  );
+$function$;
+
+create or replace function public.momento_publish_update(
+  p_version text,
+  p_notes text,
+  p_download_url text
+)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  if not public.momento_is_admin() then
+    raise exception 'Admin access required';
+  end if;
+  insert into public.momento_updates(version, notes, download_url, published_at)
+  values (p_version, p_notes, p_download_url, now())
+  on conflict (version) do update
+    set notes = excluded.notes,
+        download_url = excluded.download_url,
+        published_at = excluded.published_at;
+end;
+$function$;
+
+create or replace function public.momento_publish_notice(
+  p_title text,
+  p_message text,
+  p_active boolean default true
+)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  if not public.momento_is_admin() then
+    raise exception 'Admin access required';
+  end if;
+  insert into public.momento_notices(title, message, active, published_at)
+  values (p_title, p_message, p_active, now());
+end;
+$function$;
+
+revoke all on function public.momento_is_admin() from public, anon;
+grant execute on function public.momento_is_admin() to authenticated;
+revoke all on function public.momento_publish_update(text,text,text) from public, anon;
+grant execute on function public.momento_publish_update(text,text,text) to authenticated;
+revoke all on function public.momento_publish_notice(text,text,boolean) from public, anon;
+grant execute on function public.momento_publish_notice(text,text,boolean) to authenticated;
+
+-- Replace admin@example.com with the administrator's account email.
+insert into public.momento_admins(user_id)
+select id from auth.users
+where email = 'admin@example.com'
+on conflict do nothing;`;
     function readStoredObject(key) {
       try {
         const value = localStorage.getItem(key);
@@ -650,6 +830,107 @@ grant execute on function public.delete_my_account() to authenticated;`;
       });
       return readApiResponse(response);
     }
+    async function publicCloudRequest(path) {
+      const config = requireCloudConfig();
+      const response = await fetch(`${config.url}${path}`, {
+        headers:{ apikey:config.key }
+      });
+      return readApiResponse(response);
+    }
+    async function loadUpdateData() {
+      updateLoadError = false;
+      try {
+        const rows = await publicCloudRequest("/rest/v1/momento_updates?select=version,notes,download_url,published_at&order=published_at.desc&limit=1");
+        if (!Array.isArray(rows) || !rows[0]) throw new Error("No published update.");
+        latestUpdate = {
+          version:rows[0].version,
+          notes:rows[0].notes || "",
+          download_url:rows[0].download_url || "./index.html",
+          published_at:rows[0].published_at
+        };
+      } catch (error) {
+        console.warn("Could not load updates from Supabase; using the GitHub Pages manifest.", error);
+        try {
+          const response = await fetch(UPDATE_MANIFEST_URL,{cache:"no-store"});
+          if (!response.ok) throw new Error(`Manifest request failed (${response.status}).`);
+          latestUpdate = await response.json();
+        } catch (manifestError) {
+          console.error("Could not load the update manifest:",manifestError);
+          latestUpdate = null;
+          updateLoadError = true;
+        }
+      }
+      try {
+        const rows = await publicCloudRequest("/rest/v1/momento_notices?select=id,title,message,published_at&active=eq.true&order=published_at.desc");
+        activeNotices = Array.isArray(rows) ? rows : [];
+      } catch (error) {
+        console.warn("Could not load notices:",error);
+        activeNotices = [];
+      }
+      updateNotificationBadge();
+      if (currentPage === "updates" || currentPage === "notifications") renderInfoPage();
+    }
+    function updateNotificationBadge() {
+      const badge=$("#notificationBadge");
+      if (!badge) return;
+      badge.textContent=String(activeNotices.length);
+      badge.classList.toggle("show",activeNotices.length>0);
+    }
+    function compareVersions(left, right) {
+      const a=String(left).replace(/^v/i,"").split(".").map(Number);
+      const b=String(right).replace(/^v/i,"").split(".").map(Number);
+      for (let i=0;i<Math.max(a.length,b.length);i++) {
+        const difference=(a[i] || 0)-(b[i] || 0);
+        if (difference) return difference;
+      }
+      return 0;
+    }
+    function updateNotesList(notes) {
+      const items=String(notes || "").split(/\r?\n/).map((note)=>note.trim()).filter(Boolean);
+      return items.length ? items.map((note)=>`<li>${safeText(note)}</li>`).join("") : `<li>${safeText(t("updateNoNotes"))}</li>`;
+    }
+    function wait(milliseconds) { return new Promise((resolve)=>setTimeout(resolve,milliseconds)); }
+    function showUpdateOverlay(title, detail, duration) {
+      const overlay=$("#updateOverlay");
+      const fill=$("#updateProgressFill");
+      $("#updateOverlayTitle").textContent=title;
+      $("#updateOverlayDetail").textContent=detail;
+      overlay.classList.add("open");
+      fill.style.transitionDuration="0ms";
+      fill.style.width="0";
+      void fill.offsetWidth;
+      fill.style.transitionDuration=`${duration}ms`;
+      fill.style.width="100%";
+    }
+    async function downloadAndInstallUpdate() {
+      if (!latestUpdate?.version) return;
+      const downloadUrl=latestUpdate.download_url || "./index.html";
+      const button=$("#downloadInstallButton");
+      if (button) button.disabled=true;
+      try {
+        showUpdateOverlay(t("updateDownload"),t("updateDownloadDetail"),10000);
+        const downloadPromise=fetch(downloadUrl,{cache:"no-store"}).then(async(response)=>{
+          if (!response.ok) throw new Error(`Download failed (${response.status}).`);
+          const html=await response.text();
+          if (!html.includes("Momento")) throw new Error("The downloaded file is not a Momento app.");
+          return html;
+        });
+        await Promise.all([downloadPromise,wait(10000)]);
+        showUpdateOverlay(t("updateInstall"),t("updateInstallDetail"),10000);
+        localStorage.setItem("momento-installed-version",latestUpdate.version);
+        await wait(10000);
+        showUpdateOverlay(t("updateRestart"),t("updateRestartDetail"),7000);
+        await wait(7000);
+        const url=new URL(location.href);
+        url.searchParams.set("v",latestUpdate.version);
+        location.replace(url.toString());
+      } catch (error) {
+        console.error("Update failed:",error);
+        $("#updateOverlay").classList.remove("open");
+        showToast(`${t("updateFailed")} ${error.message}`);
+        if (button) button.disabled=false;
+      }
+    }
     async function fetchAccountEvents() {
       const userId = encodeURIComponent(session.user.id);
       const rows = await cloudRequest(`/rest/v1/momento_accounts?select=events&user_id=eq.${userId}`);
@@ -711,7 +992,7 @@ grant execute on function public.delete_my_account() to authenticated;`;
       if (languageSelect) languageSelect.value=lang;
       render();
       if (currentPage === "account") renderAccountPage();
-      if (currentPage === "about") renderInfoPage();
+      if (["about","updates","notifications","admin"].includes(currentPage)) renderInfoPage();
     }
     function cardMarkup(event) {
       const date = tDate(event);
@@ -802,10 +1083,12 @@ grant execute on function public.delete_my_account() to authenticated;`;
     function render() {
       $("#layout").classList.toggle("detail-view", currentPage === "detail");
       $("#layout").classList.toggle("account-view", currentPage === "account");
-      $("#layout").classList.toggle("info-view", currentPage === "about");
+      $("#layout").classList.toggle("info-view", ["about","updates","notifications","admin"].includes(currentPage));
       const activeNav = currentPage === "about" ? "aboutNav" : currentPage === "home" || currentPage === "detail" ? "homeNav" : "";
       document.querySelectorAll(".bottom-nav button").forEach((button)=>button.classList.toggle("active",button.id===activeNav));
       $("#settingsTop").classList.toggle("active",currentPage==="account");
+      $("#updatesTop").classList.toggle("active",currentPage==="updates");
+      $("#notificationsTop").classList.toggle("active",currentPage==="notifications");
       renderList(); renderDetail();
     }
     function navigateToEvent(id, addHistory = true) {
@@ -830,7 +1113,7 @@ grant execute on function public.delete_my_account() to authenticated;`;
       window.scrollTo({ top:0, behavior:"smooth" });
     }
     function navigateToInfo(page, addHistory = true) {
-      if (page !== "about") return;
+      if (!["about","updates","notifications","admin"].includes(page)) return;
       currentPage = page;
       if (addHistory) history.pushState({ page }, "", `#${page}`);
       render();
@@ -838,8 +1121,26 @@ grant execute on function public.delete_my_account() to authenticated;`;
       window.scrollTo({ top:0, behavior:"smooth" });
     }
     function renderInfoPage() {
+      if (currentPage === "updates") {
+        renderUpdatesPage();
+        return;
+      }
+      if (currentPage === "notifications") {
+        renderNotificationsPage();
+        return;
+      }
+      if (currentPage === "admin") {
+        renderAdminPage();
+        return;
+      }
+      renderAboutPage();
+    }
+    function renderAboutPage() {
       const features = ["aboutFeatureCountdown","aboutFeatureCustomize","aboutFeatureLanguage","aboutFeatureAccounts"];
-      const releaseNotes = ["versionNoteEvents","versionNoteCustomize","versionNoteAccounts","versionNoteSettings"];
+      const isV1_1=APP_VERSION==="1.1.0";
+      const releaseNotes = isV1_1
+        ? ["versionNoteUpdates","versionNoteNotifications","versionNoteAdmin"]
+        : ["versionNoteEvents","versionNoteCustomize","versionNoteAccounts","versionNoteSettings"];
       const list = (keys) => keys.map((key)=>`<li>${safeText(t(key))}</li>`).join("");
       $("#infoTitle").textContent=t("about");
       $("#infoContent").innerHTML=`
@@ -855,17 +1156,161 @@ grant execute on function public.delete_my_account() to authenticated;`;
         </article>
         <article class="info-section">
           <div class="info-section-heading"><span class="info-section-icon" aria-hidden="true">✦</span><h2>${safeText(t("versionSection"))}</h2></div>
-          <span class="version-badge">V1.0.0</span>
-          <p>${safeText(t("versionIntro"))}</p>
+          <span class="version-badge">V${safeText(APP_VERSION)}</span>
+          <p>${safeText(t(isV1_1?"versionIntroV1_1":"versionIntro"))}</p>
           <ul>${list(releaseNotes)}</ul>
         </article>`;
+    }
+    function renderUpdatesPage() {
+      $("#infoTitle").textContent=t("updates");
+      if (latestUpdate === undefined) {
+        $("#infoContent").innerHTML=`<div class="info-status">${safeText(t("updateLoading"))}</div>`;
+        return;
+      }
+      if (updateLoadError || !latestUpdate) {
+        $("#infoContent").innerHTML=`<div class="info-status">${safeText(t("updateError"))}</div>`;
+        return;
+      }
+      const available=compareVersions(latestUpdate.version,APP_VERSION)>0;
+      $("#infoContent").innerHTML=`
+        <div class="info-status ${available?"available":""}">${available?safeText(t("updateAvailable")):safeText(t("updateCurrent"))}</div>
+        <article class="update-card">
+          <h2>${safeText(t("updates"))}</h2>
+          <p>${safeText(t("currentVersion"))}: <strong>V${safeText(APP_VERSION)}</strong></p>
+          <span class="update-version">${safeText(t("latestVersion"))}: V${safeText(latestUpdate.version)}</span>
+          <ul class="update-notes">${updateNotesList(latestUpdate.notes)}</ul>
+          <div class="update-actions">
+            ${available?`<button class="primary" id="downloadInstallButton">${safeText(t("downloadInstall"))}</button>`:`<button class="secondary" disabled>${safeText(t("updateCurrent"))}</button>`}
+          </div>
+        </article>`;
+      const button=$("#downloadInstallButton");
+      if (button) button.addEventListener("click",downloadAndInstallUpdate);
+    }
+    function renderNotificationsPage() {
+      $("#infoTitle").textContent=t("notifications");
+      if (latestUpdate === undefined) {
+        $("#infoContent").innerHTML=`<div class="info-status">${safeText(t("notificationsLoading"))}</div>`;
+        return;
+      }
+      if (!activeNotices.length) {
+        $("#infoContent").innerHTML=`<div class="info-status">${safeText(t("noNotifications"))}</div>`;
+        return;
+      }
+      $("#infoContent").innerHTML=activeNotices.map((notice)=>`
+        <article class="notice-card">
+          <h2>${safeText(notice.title)}</h2>
+          <p>${safeText(notice.message)}</p>
+          <time class="notice-date">${fmtDate(new Date(notice.published_at),{dateStyle:"medium",timeStyle:"short"})}</time>
+        </article>`).join("");
+    }
+    async function checkAdmin() {
+      if (adminCheckPending || !session?.user?.id) return;
+      adminCheckPending=true;
+      try {
+        const result=await cloudRequest("/rest/v1/rpc/momento_is_admin",{method:"POST",body:{}});
+        adminStatus=result===true?"admin":"denied";
+      } catch (error) {
+        console.error("Could not check admin permission:",error);
+        adminStatus="denied";
+      } finally {
+        adminCheckPending=false;
+        if (currentPage==="admin") renderInfoPage();
+      }
+    }
+    function renderAdminPage() {
+      $("#infoTitle").textContent=t("adminArea");
+      if (!session?.user?.id) {
+        $("#infoContent").innerHTML=`
+          <article class="admin-card">
+            <h2>${safeText(t("adminLogin"))}</h2>
+            <p>${safeText(t("adminLoginInfo"))}</p>
+            <form id="adminLoginForm">
+              <div class="field"><label for="adminEmail">${safeText(t("email"))}</label><input id="adminEmail" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="adminPassword">${safeText(t("password"))}</label><input id="adminPassword" type="password" minlength="6" autocomplete="current-password" required></div>
+              <button class="primary" type="submit">${safeText(t("login"))}</button>
+            </form>
+          </article>`;
+        $("#adminLoginForm").addEventListener("submit",async(event)=>{
+          event.preventDefault();
+          try {
+            const result=await authRequest("token?grant_type=password",{email:$("#adminEmail").value.trim(),password:$("#adminPassword").value});
+            storeSession(result);
+            adminStatus="unknown";
+            renderInfoPage();
+            await checkAdmin();
+          } catch (error) {
+            console.error("Admin login failed:",error);
+            showToast(`${t("authError")} ${error.message}`);
+          }
+        });
+        return;
+      }
+      if (adminStatus==="unknown") {
+        $("#infoContent").innerHTML=`<div class="info-status">${safeText(t("adminChecking"))}</div>`;
+        void checkAdmin();
+        return;
+      }
+      if (adminStatus==="denied") {
+        $("#infoContent").innerHTML=`<div class="info-status">${safeText(t("adminDenied"))}</div>`;
+        return;
+      }
+      $("#infoContent").innerHTML=`
+        <article class="admin-card">
+          <h2>${safeText(t("publishUpdate"))}</h2>
+          <form id="publishUpdateForm">
+            <div class="field"><label for="updateVersion">${safeText(t("version"))}</label><input id="updateVersion" value="1.1.0" required></div>
+            <div class="field"><label for="updateNotes">${safeText(t("notes"))}</label><textarea id="updateNotes" required></textarea></div>
+            <div class="field"><label for="updateDownloadUrl">${safeText(t("downloadUrl"))}</label><input id="updateDownloadUrl" type="text" value="./index.html" required></div>
+            <button class="primary" type="submit">${safeText(t("publishUpdate"))}</button>
+          </form>
+        </article>
+        <article class="admin-card">
+          <h2>${safeText(t("publishNotice"))}</h2>
+          <form id="publishNoticeForm">
+            <div class="field"><label for="noticeTitle">${safeText(t("noticeTitle"))}</label><input id="noticeTitle" required></div>
+            <div class="field"><label for="noticeMessage">${safeText(t("noticeMessage"))}</label><textarea id="noticeMessage" required></textarea></div>
+            <label class="switch-label"><span>${safeText(t("activeNotice"))}</span><input id="noticeActive" type="checkbox" checked></label>
+            <button class="primary" type="submit">${safeText(t("publishNotice"))}</button>
+          </form>
+        </article>`;
+      $("#publishUpdateForm").addEventListener("submit",async(event)=>{
+        event.preventDefault();
+        try {
+          await cloudRequest("/rest/v1/rpc/momento_publish_update",{method:"POST",body:{
+            p_version:$("#updateVersion").value.trim(),
+            p_notes:$("#updateNotes").value.trim(),
+            p_download_url:$("#updateDownloadUrl").value.trim()
+          }});
+          latestUpdate=undefined;
+          await loadUpdateData();
+          showToast(t("published"));
+        } catch (error) {
+          console.error("Could not publish update:",error);
+          showToast(`${t("adminError")} ${error.message}`);
+        }
+      });
+      $("#publishNoticeForm").addEventListener("submit",async(event)=>{
+        event.preventDefault();
+        try {
+          await cloudRequest("/rest/v1/rpc/momento_publish_notice",{method:"POST",body:{
+            p_title:$("#noticeTitle").value.trim(),
+            p_message:$("#noticeMessage").value.trim(),
+            p_active:$("#noticeActive").checked
+          }});
+          await loadUpdateData();
+          showToast(t("published"));
+        } catch (error) {
+          console.error("Could not publish notice:",error);
+          showToast(`${t("adminError")} ${error.message}`);
+        }
+      });
     }
     function syncRoute() {
       if (location.hash === "#settings" || location.hash === "#account") {
         navigateToAccount(false);
         return;
       }
-      if (location.hash === "#about") {
+      if (["#about","#updates","#notifications","#admin"].includes(location.hash)) {
         navigateToInfo(location.hash.slice(1),false);
         return;
       }
@@ -941,7 +1386,8 @@ grant execute on function public.delete_my_account() to authenticated;`;
         <div class="settings-group">
           <div class="settings-promo"><input type="text" disabled placeholder="${t("enterPromo")}"><button class="secondary" type="button" disabled>${t("apply")}</button></div>
           <p class="promo-hint">${t("promoUnavailable")}</p>
-        </div>${configCard}`;
+        </div>${configCard}
+        <button class="admin-link" id="adminAreaLink">${t("adminArea")}</button>`;
       const configForm=$("#cloudConfigForm");
       configForm.addEventListener("submit",(event)=>{
         event.preventDefault();
@@ -957,6 +1403,7 @@ grant execute on function public.delete_my_account() to authenticated;`;
         renderAccountPage();
         showToast(t("configSaved"));
       });
+      $("#adminAreaLink").addEventListener("click",()=>navigateToInfo("admin"));
       document.querySelectorAll("[data-auth-mode]").forEach((button)=>button.addEventListener("click",()=>{
         authMode=button.dataset.authMode; renderAccountPage();
       }));
@@ -1139,11 +1586,14 @@ grant execute on function public.delete_my_account() to authenticated;`;
     $("#widgetsNav").addEventListener("click",()=>showToast(t("widgetMessage")));
     $("#toolsNav").addEventListener("click",()=>showToast(t("toolsMessage")));
     $("#aboutNav").addEventListener("click",()=>navigateToInfo("about"));
+    $("#updatesTop").addEventListener("click",()=>navigateToInfo("updates"));
+    $("#notificationsTop").addEventListener("click",()=>navigateToInfo("notifications"));
     window.addEventListener("popstate",syncRoute);
     document.addEventListener("keydown",(event)=>{if(event.key==="Escape"){closeModal();$("#accountPromptBackdrop").classList.remove("open");}if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="n"){event.preventDefault();requestNewEvent();}});
     if (!selectedId) selectedId=events.find((event)=>!isPast(event))?.id || events[0]?.id || null;
     syncRoute();
     translatePage();
+    void loadUpdateData();
     setInterval(()=>{if(events.length)render();},1000);
     if (session?.user?.id) {
       void syncAccountEvents(true).catch((error)=>{
