@@ -331,9 +331,9 @@
       .big-count { font-size:76px; }
       .time-pill { font-size:15px; padding:8px 12px; }
       .stats-card { margin-bottom:2px; }
-      .bottom-nav { position:fixed; z-index:3; display:flex; left:0; right:0; bottom:0; gap:1px; justify-content:space-around; padding:3px 4px max(4px,env(safe-area-inset-bottom)); border:0; border-radius:0; background:#1b1d25; box-shadow:none; border-top:1px solid var(--line); }
-      .bottom-nav button { flex:1; min-width:0; border:0; background:transparent; color:var(--muted); font-size:8px; line-height:1.1; font-weight:700; cursor:pointer; padding:1px 0; }
-      .bottom-nav button > span:not(.notification-badge) { display:block; font-size:13px; line-height:1; margin-bottom:0; }
+      .bottom-nav { position:fixed; z-index:3; display:flex; left:0; right:0; bottom:0; gap:1px; justify-content:space-around; padding:4px 5px max(5px,env(safe-area-inset-bottom)); border:0; border-radius:0; background:#1b1d25; box-shadow:none; border-top:1px solid var(--line); }
+      .bottom-nav button { flex:1; min-width:0; border:0; background:transparent; color:var(--muted); font-size:9px; line-height:1.1; font-weight:700; cursor:pointer; padding:2px 0; }
+      .bottom-nav button > span:not(.notification-badge) { display:block; font-size:15px; line-height:1; margin-bottom:1px; }
       .bottom-nav .active { color:var(--blue); }
       .modal { padding:20px 17px; }
       .field-row { gap:9px; }
@@ -408,7 +408,6 @@
   </main>
   <nav class="bottom-nav" aria-label="Navegação">
     <button class="active" id="homeNav"><span>⌂</span><span data-i18n="home">Início</span></button>
-    <button id="widgetsNav"><span>▦</span><span data-i18n="widgets">Widgets</span></button>
     <button id="toolsNav"><span>▤</span><span data-i18n="tools">Ferramentas</span></button>
     <button id="aboutNav"><span>ⓘ</span><span data-i18n="about">Sobre o app</span></button>
   </nav>
@@ -477,7 +476,6 @@
       settings:"Configurações",cloudAccount:"CONTA NA NUVEM",appearance:"APARÊNCIA",languageLabel:"IDIOMA",
       about:"Sobre o app",
       openMenu:"Abrir menu",closeMenu:"Fechar menu",
-      widgetsMobileOnly:"Disponível somente na versão mobile.",
       updates:"Atualizações",notifications:"Notificações",adminArea:"Área administrativa",
       updateAvailable:"Uma nova versão está disponível.",updateCurrent:"Você está usando a versão atual.",updateLoading:"Verificando atualizações...",updateError:"Não foi possível verificar atualizações.",
       currentVersion:"Versão atual",latestVersion:"Versão disponível",downloadInstall:"Baixar e instalar",
@@ -511,7 +509,6 @@
       versionNoteNotifications:"Aba de notificações com avisos publicados.",
       versionNoteAdmin:"Área administrativa protegida para publicar atualizações e avisos.",
       versionNoteDesktopMenu:"Menu lateral no desktop, acionado pela logo e sem alterar o conteúdo.",
-      versionNoteMobileWidgets:"Widgets disponíveis somente na versão mobile.",
       saveEventsPromptTitle:"Não perca seus eventos",saveEventsPrompt:"Faça login ou cadastre-se para não perder seus eventos.",
       notNow:"Agora não",loginOrSignup:"Fazer Login/Cadastre-se",login:"Fazer login",signup:"Criar conta",
       cloudSetup:"Sincronização na nuvem",cloudSetupInfo:"O projeto Supabase já está configurado. Você pode alterar os dados abaixo.",
@@ -539,7 +536,6 @@
       settings:"Settings",cloudAccount:"CLOUD ACCOUNT",appearance:"APPEARANCE",languageLabel:"LANGUAGE",
       about:"About the app",
       openMenu:"Open menu",closeMenu:"Close menu",
-      widgetsMobileOnly:"Available only in the mobile version.",
       updates:"Updates",notifications:"Notifications",adminArea:"Admin area",
       updateAvailable:"A new version is available.",updateCurrent:"You are using the current version.",updateLoading:"Checking for updates...",updateError:"Could not check for updates.",
       currentVersion:"Current version",latestVersion:"Available version",downloadInstall:"Download and install",
@@ -573,7 +569,6 @@
       versionNoteNotifications:"Notifications tab with published notices.",
       versionNoteAdmin:"Protected admin area for publishing updates and notices.",
       versionNoteDesktopMenu:"Desktop side menu opened from the logo without shifting page content.",
-      versionNoteMobileWidgets:"Widgets are available only in the mobile version.",
       saveEventsPromptTitle:"Keep your events safe",saveEventsPrompt:"Log in or create an account so you don't lose your events.",
       notNow:"Not now",loginOrSignup:"Log In / Sign Up",login:"Log in",signup:"Create account",
       cloudSetup:"Cloud sync",cloudSetupInfo:"The Supabase project is configured. You can change its settings below.",
@@ -1023,7 +1018,7 @@ on conflict do nothing;`;
       if (languageSelect) languageSelect.value=lang;
       render();
       if (currentPage === "account") renderAccountPage();
-      if (["about","widgets","updates","notifications","admin"].includes(currentPage)) renderInfoPage();
+      if (["about","updates","notifications","admin"].includes(currentPage)) renderInfoPage();
     }
     function cardMarkup(event) {
       const date = tDate(event);
@@ -1090,7 +1085,7 @@ on conflict do nothing;`;
         </div>
         <div class="progress-card"><div class="progress-top"><span>${past?t("countup"):t("countdown")}</span><strong>${Math.round(progress)}%</strong></div><div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div><div class="progress-dates"><span>${t("starting")} · ${fmtDate(created,{day:"numeric",month:"short",year:"numeric"})}</span><span>${fmtDate(target,{day:"numeric",month:"short",year:"numeric"})}</span></div></div>
         <div class="stats-card"><div class="stat"><strong>${elapsedHours.toLocaleString(lang==="pt"?"pt-BR":"en-US")}</strong><span>${t("hours")}</span></div><div class="stat"><strong>${weeks.replace(".",lang==="pt"?",":".")}</strong><span>${t("weeks")}</span></div><div class="stat"><strong>${weekends}</strong><span>${t("weekends")}</span></div></div>
-        <div class="detail-actions"><button id="widgetButton">${t("addWidget")}</button><button id="editButton">${t("edit")}</button><button class="delete" id="deleteButton" aria-label="${t("delete")}" title="${t("delete")}">⌫</button></div>`;
+        <div class="detail-actions"><button id="editButton">${t("edit")}</button><button class="delete" id="deleteButton" aria-label="${t("delete")}" title="${t("delete")}">⌫</button></div>`;
     }
     function renderDetail() {
       const event = events.find((item) => item.id === selectedId);
@@ -1103,7 +1098,6 @@ on conflict do nothing;`;
       $("#backButton").addEventListener("click", navigateHome);
       $("#editButton").addEventListener("click", () => openModal(event));
       $("#deleteButton").addEventListener("click", deleteSelected);
-      $("#widgetButton").addEventListener("click", () => navigateToInfo("widgets"));
       $("#favoriteToggle").addEventListener("click", () => toggleEvent("favorite"));
       $("#pinToggle").addEventListener("click", () => toggleEvent("pinned"));
       $("#reminderToggle").addEventListener("click", () => {
@@ -1114,9 +1108,8 @@ on conflict do nothing;`;
     function render() {
       $("#layout").classList.toggle("detail-view", currentPage === "detail");
       $("#layout").classList.toggle("account-view", currentPage === "account");
-      $("#layout").classList.toggle("info-view", ["about","widgets","updates","notifications","admin"].includes(currentPage));
+      $("#layout").classList.toggle("info-view", ["about","updates","notifications","admin"].includes(currentPage));
       const activeNav = currentPage === "about" ? "aboutNav"
-        : currentPage === "widgets" ? "widgetsNav"
         : currentPage === "home" || currentPage === "detail" ? "homeNav" : "";
       document.querySelectorAll(".bottom-nav button").forEach((button)=>button.classList.toggle("active",button.id===activeNav));
       $("#settingsTop").classList.toggle("active",currentPage==="account");
@@ -1156,7 +1149,7 @@ on conflict do nothing;`;
       window.scrollTo({ top:0, behavior:"smooth" });
     }
     function navigateToInfo(page, addHistory = true) {
-      if (!["about","widgets","updates","notifications","admin"].includes(page)) return;
+      if (!["about","updates","notifications","admin"].includes(page)) return;
       currentPage = page;
       if (addHistory) history.pushState({ page }, "", `#${page}`);
       render();
@@ -1176,15 +1169,7 @@ on conflict do nothing;`;
         renderAdminPage();
         return;
       }
-      if (currentPage === "widgets") {
-        renderWidgetsPage();
-        return;
-      }
       renderAboutPage();
-    }
-    function renderWidgetsPage() {
-      $("#infoTitle").textContent=t("widgets");
-      $("#infoContent").innerHTML=`<div class="info-status">${safeText(t("widgetsMobileOnly"))}</div>`;
     }
     function renderAboutPage() {
       const features = ["aboutFeatureCountdown","aboutFeatureCustomize","aboutFeatureLanguage","aboutFeatureAccounts"];
@@ -1194,7 +1179,7 @@ on conflict do nothing;`;
       const publishedNotes=latestUpdate?.version===APP_VERSION ? latestUpdate.notes : "";
       const dynamicNotes=(installedNotes || publishedNotes).split(/\r?\n/).map((note)=>note.trim()).filter(Boolean);
       const fallbackNotes = isV1_1
-        ? ["versionNoteUpdates","versionNoteNotifications","versionNoteAdmin","versionNoteDesktopMenu","versionNoteMobileWidgets"]
+        ? ["versionNoteUpdates","versionNoteNotifications","versionNoteAdmin","versionNoteDesktopMenu"]
         : ["versionNoteEvents","versionNoteCustomize","versionNoteAccounts","versionNoteSettings"];
       const list = (keys) => keys.map((key)=>`<li>${safeText(t(key))}</li>`).join("");
       const notesMarkup=dynamicNotes.length
@@ -1368,7 +1353,7 @@ on conflict do nothing;`;
         navigateToAccount(false);
         return;
       }
-      if (["#about","#widgets","#updates","#notifications","#admin"].includes(location.hash)) {
+      if (["#about","#updates","#notifications","#admin"].includes(location.hash)) {
         navigateToInfo(location.hash.slice(1),false);
         return;
       }
@@ -1641,7 +1626,6 @@ on conflict do nothing;`;
       renderList();
     }));
     $("#homeNav").addEventListener("click",()=>{closeDesktopMenu();navigateHome();});
-    $("#widgetsNav").addEventListener("click",()=>{closeDesktopMenu();navigateToInfo("widgets");});
     $("#toolsNav").addEventListener("click",()=>{closeDesktopMenu();showToast(t("toolsMessage"));});
     $("#aboutNav").addEventListener("click",()=>{closeDesktopMenu();navigateToInfo("about");});
     $("#brandMenu").addEventListener("click",()=>{
