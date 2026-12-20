@@ -42,7 +42,7 @@
     .app { max-width: 1180px; min-height: 100vh; margin: auto; padding: 34px 32px 48px; }
     .topbar { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom: 30px; }
     .brand { display:flex; align-items:center; gap:12px; }
-    .brand-mark { display:grid; place-items:center; width:42px; height:42px; border-radius:14px; background:var(--blue); font-size:22px; box-shadow:0 8px 26px #4b8cff44; }
+    .brand-mark { display:grid; place-items:center; width:42px; height:42px; border:0; border-radius:14px; background:var(--blue); color:white; font-size:22px; cursor:pointer; box-shadow:0 8px 26px #4b8cff44; }
     .brand-name { font-size:19px; font-weight:800; letter-spacing:-.04em; }
     .brand-sub { color:var(--muted); font-size:12px; margin-top:1px; }
     .top-actions { display:flex; align-items:center; gap:10px; }
@@ -331,13 +331,33 @@
       .big-count { font-size:76px; }
       .time-pill { font-size:15px; padding:8px 12px; }
       .stats-card { margin-bottom:2px; }
-      .bottom-nav { position:fixed; z-index:3; display:flex; left:0; right:0; bottom:0; gap:2px; justify-content:space-around; padding:5px 6px max(6px,env(safe-area-inset-bottom)); background:#1b1d25; border-top:1px solid var(--line); }
-      .bottom-nav button { flex:1; min-width:0; border:0; background:transparent; color:var(--muted); font-size:9px; font-weight:700; cursor:pointer; padding:2px 0; }
-      .bottom-nav button span { display:block; font-size:16px; margin-bottom:0; }
+      .bottom-nav { position:fixed; z-index:3; display:flex; left:0; right:0; bottom:0; gap:1px; justify-content:space-around; padding:3px 4px max(4px,env(safe-area-inset-bottom)); border:0; border-radius:0; background:#1b1d25; box-shadow:none; border-top:1px solid var(--line); }
+      .bottom-nav button { flex:1; min-width:0; border:0; background:transparent; color:var(--muted); font-size:8px; line-height:1.1; font-weight:700; cursor:pointer; padding:1px 0; }
+      .bottom-nav button > span:not(.notification-badge) { display:block; font-size:13px; line-height:1; margin-bottom:0; }
       .bottom-nav .active { color:var(--blue); }
       .modal { padding:20px 17px; }
       .field-row { gap:9px; }
       .switch-grid { grid-template-columns:1fr; }
+    }
+    @media (min-width: 561px) {
+      .bottom-nav {
+        position:absolute; z-index:4; display:none; flex-direction:column; left:32px; top:82px;
+        width:210px; gap:5px; padding:10px; border:1px solid var(--line); border-radius:22px;
+        background:rgba(27,29,37,.98); box-shadow:0 18px 55px #0008;
+      }
+      .bottom-nav.open { display:flex; animation:menu-open .18s ease-out both; }
+      .bottom-nav button {
+        display:flex; align-items:center; gap:11px; width:100%; min-height:44px;
+        border:0; border-radius:13px; background:transparent; color:var(--muted);
+        padding:9px 12px; font-size:12px; font-weight:700; cursor:pointer; text-align:left;
+      }
+      .bottom-nav button > span:first-child { display:grid; place-items:center; width:22px; font-size:19px; }
+      .bottom-nav button > span:last-child { overflow:hidden; white-space:nowrap; }
+      .bottom-nav .active { background:rgba(75,140,255,.14); color:var(--blue); }
+    }
+    @keyframes menu-open {
+      from { opacity:0; transform:translateY(-8px) scale(.98); }
+      to { opacity:1; transform:translateY(0) scale(1); }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
@@ -348,7 +368,7 @@
   <main class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">◷</div>
+        <button class="brand-mark" id="brandMenu" type="button" data-i18n-title="openMenu" title="Abrir menu" aria-label="Abrir menu" aria-expanded="false">◷</button>
         <div><div class="brand-name">momento</div><div class="brand-sub" data-i18n="brandSubtitle">Seus momentos importantes</div></div>
       </div>
       <div class="top-actions">
@@ -456,6 +476,8 @@
       addEvent:"Adicionar evento",
       settings:"Configurações",cloudAccount:"CONTA NA NUVEM",appearance:"APARÊNCIA",languageLabel:"IDIOMA",
       about:"Sobre o app",
+      openMenu:"Abrir menu",closeMenu:"Fechar menu",
+      widgetsMobileOnly:"Disponível somente na versão mobile.",
       updates:"Atualizações",notifications:"Notificações",adminArea:"Área administrativa",
       updateAvailable:"Uma nova versão está disponível.",updateCurrent:"Você está usando a versão atual.",updateLoading:"Verificando atualizações...",updateError:"Não foi possível verificar atualizações.",
       currentVersion:"Versão atual",latestVersion:"Versão disponível",downloadInstall:"Baixar e instalar",
@@ -477,9 +499,10 @@
       privacyLocal:"Sem conta, seus eventos ficam armazenados localmente no navegador e não são enviados para sincronização.",
       privacyCloud:"Se você entrar ou criar uma conta, os dados necessários da conta e seus eventos são processados e armazenados pelo Supabase para autenticação e sincronização na nuvem.",
       privacyControl:"A criação de conta é opcional. Você pode sair ou solicitar a exclusão da conta e dos eventos na nuvem pelas Configurações.",
-      versionSection:"Versão do app",versionCurrent:"Versão atual",
+      versionSection:"Atualizações",versionCurrent:"Versão atual",
       versionIntro:"V1.0.0 — lançamento inicial do Momento.",
       versionIntroV1_1:"V1.1.0 — atualizações, notificações e área administrativa.",
+      versionReleaseIntro:"Esta versão inclui as atualizações mostradas abaixo.",
       versionNoteEvents:"Criação e organização de eventos com contagem regressiva e progressiva.",
       versionNoteCustomize:"Personalização com emoji, cores, categorias, favoritos e repetição anual.",
       versionNoteAccounts:"Conta opcional e sincronização de eventos na nuvem.",
@@ -487,6 +510,8 @@
       versionNoteUpdates:"Aba de atualizações com download e instalação da nova versão.",
       versionNoteNotifications:"Aba de notificações com avisos publicados.",
       versionNoteAdmin:"Área administrativa protegida para publicar atualizações e avisos.",
+      versionNoteDesktopMenu:"Menu lateral no desktop, acionado pela logo e sem alterar o conteúdo.",
+      versionNoteMobileWidgets:"Widgets disponíveis somente na versão mobile.",
       saveEventsPromptTitle:"Não perca seus eventos",saveEventsPrompt:"Faça login ou cadastre-se para não perder seus eventos.",
       notNow:"Agora não",loginOrSignup:"Fazer Login/Cadastre-se",login:"Fazer login",signup:"Criar conta",
       cloudSetup:"Sincronização na nuvem",cloudSetupInfo:"O projeto Supabase já está configurado. Você pode alterar os dados abaixo.",
@@ -513,6 +538,8 @@
       addEvent:"Add event",
       settings:"Settings",cloudAccount:"CLOUD ACCOUNT",appearance:"APPEARANCE",languageLabel:"LANGUAGE",
       about:"About the app",
+      openMenu:"Open menu",closeMenu:"Close menu",
+      widgetsMobileOnly:"Available only in the mobile version.",
       updates:"Updates",notifications:"Notifications",adminArea:"Admin area",
       updateAvailable:"A new version is available.",updateCurrent:"You are using the current version.",updateLoading:"Checking for updates...",updateError:"Could not check for updates.",
       currentVersion:"Current version",latestVersion:"Available version",downloadInstall:"Download and install",
@@ -534,9 +561,10 @@
       privacyLocal:"Without an account, your events are stored locally in your browser and are not sent for syncing.",
       privacyCloud:"If you sign in or create an account, the account details needed and your events are processed and stored by Supabase for authentication and cloud sync.",
       privacyControl:"An account is optional. You can sign out or request deletion of your account and cloud events in Settings.",
-      versionSection:"App version",versionCurrent:"Current version",
+      versionSection:"Updates",versionCurrent:"Current version",
       versionIntro:"V1.0.0 — initial release of Momento.",
       versionIntroV1_1:"V1.1.0 — updates, notifications, and admin area.",
+      versionReleaseIntro:"This version includes the updates shown below.",
       versionNoteEvents:"Create and organize events with countdowns and elapsed-time tracking.",
       versionNoteCustomize:"Customize with emojis, colors, categories, favorites, and yearly repeats.",
       versionNoteAccounts:"Optional account and cloud event syncing.",
@@ -544,6 +572,8 @@
       versionNoteUpdates:"Updates tab with download and installation of the new version.",
       versionNoteNotifications:"Notifications tab with published notices.",
       versionNoteAdmin:"Protected admin area for publishing updates and notices.",
+      versionNoteDesktopMenu:"Desktop side menu opened from the logo without shifting page content.",
+      versionNoteMobileWidgets:"Widgets are available only in the mobile version.",
       saveEventsPromptTitle:"Keep your events safe",saveEventsPrompt:"Log in or create an account so you don't lose your events.",
       notNow:"Not now",loginOrSignup:"Log In / Sign Up",login:"Log in",signup:"Create account",
       cloudSetup:"Cloud sync",cloudSetupInfo:"The Supabase project is configured. You can change its settings below.",
@@ -580,7 +610,7 @@
     let selectedCategory = "other";
     let sortAscending = true;
     let toastTimer;
-    const APP_VERSION = localStorage.getItem("momento-installed-version") || "1.0.0";
+    const APP_VERSION = localStorage.getItem("momento-installed-version") || "1.1.0";
     const UPDATE_MANIFEST_URL = "./update.json";
     let latestUpdate = undefined;
     let activeNotices = [];
@@ -868,13 +898,13 @@ on conflict do nothing;`;
         activeNotices = [];
       }
       updateNotificationBadge();
-      if (currentPage === "updates" || currentPage === "notifications") renderInfoPage();
+      if (["about","updates","notifications"].includes(currentPage)) renderInfoPage();
     }
     function updateNotificationBadge() {
-      const badge=$("#notificationBadge");
-      if (!badge) return;
-      badge.textContent=String(activeNotices.length);
-      badge.classList.toggle("show",activeNotices.length>0);
+      document.querySelectorAll(".notification-badge").forEach((badge)=>{
+        badge.textContent=String(activeNotices.length);
+        badge.classList.toggle("show",activeNotices.length>0);
+      });
     }
     function compareVersions(left, right) {
       const a=String(left).replace(/^v/i,"").split(".").map(Number);
@@ -918,6 +948,7 @@ on conflict do nothing;`;
         await Promise.all([downloadPromise,wait(10000)]);
         showUpdateOverlay(t("updateInstall"),t("updateInstallDetail"),10000);
         localStorage.setItem("momento-installed-version",latestUpdate.version);
+        localStorage.setItem("momento-installed-release-notes",latestUpdate.notes || "");
         await wait(10000);
         showUpdateOverlay(t("updateRestart"),t("updateRestartDetail"),7000);
         await wait(7000);
@@ -992,7 +1023,7 @@ on conflict do nothing;`;
       if (languageSelect) languageSelect.value=lang;
       render();
       if (currentPage === "account") renderAccountPage();
-      if (["about","updates","notifications","admin"].includes(currentPage)) renderInfoPage();
+      if (["about","widgets","updates","notifications","admin"].includes(currentPage)) renderInfoPage();
     }
     function cardMarkup(event) {
       const date = tDate(event);
@@ -1072,7 +1103,7 @@ on conflict do nothing;`;
       $("#backButton").addEventListener("click", navigateHome);
       $("#editButton").addEventListener("click", () => openModal(event));
       $("#deleteButton").addEventListener("click", deleteSelected);
-      $("#widgetButton").addEventListener("click", () => showToast(t("widgetMessage")));
+      $("#widgetButton").addEventListener("click", () => navigateToInfo("widgets"));
       $("#favoriteToggle").addEventListener("click", () => toggleEvent("favorite"));
       $("#pinToggle").addEventListener("click", () => toggleEvent("pinned"));
       $("#reminderToggle").addEventListener("click", () => {
@@ -1083,13 +1114,25 @@ on conflict do nothing;`;
     function render() {
       $("#layout").classList.toggle("detail-view", currentPage === "detail");
       $("#layout").classList.toggle("account-view", currentPage === "account");
-      $("#layout").classList.toggle("info-view", ["about","updates","notifications","admin"].includes(currentPage));
-      const activeNav = currentPage === "about" ? "aboutNav" : currentPage === "home" || currentPage === "detail" ? "homeNav" : "";
+      $("#layout").classList.toggle("info-view", ["about","widgets","updates","notifications","admin"].includes(currentPage));
+      const activeNav = currentPage === "about" ? "aboutNav"
+        : currentPage === "widgets" ? "widgetsNav"
+        : currentPage === "home" || currentPage === "detail" ? "homeNav" : "";
       document.querySelectorAll(".bottom-nav button").forEach((button)=>button.classList.toggle("active",button.id===activeNav));
       $("#settingsTop").classList.toggle("active",currentPage==="account");
       $("#updatesTop").classList.toggle("active",currentPage==="updates");
       $("#notificationsTop").classList.toggle("active",currentPage==="notifications");
       renderList(); renderDetail();
+    }
+    function closeDesktopMenu() {
+      const nav=document.querySelector(".bottom-nav");
+      if (!nav) return;
+      nav.classList.remove("open");
+      const button=$("#brandMenu");
+      if (!button) return;
+      button.setAttribute("aria-expanded","false");
+      button.title=t("openMenu");
+      button.setAttribute("aria-label",t("openMenu"));
     }
     function navigateToEvent(id, addHistory = true) {
       if (!events.some((event) => event.id === id)) return;
@@ -1113,7 +1156,7 @@ on conflict do nothing;`;
       window.scrollTo({ top:0, behavior:"smooth" });
     }
     function navigateToInfo(page, addHistory = true) {
-      if (!["about","updates","notifications","admin"].includes(page)) return;
+      if (!["about","widgets","updates","notifications","admin"].includes(page)) return;
       currentPage = page;
       if (addHistory) history.pushState({ page }, "", `#${page}`);
       render();
@@ -1133,15 +1176,30 @@ on conflict do nothing;`;
         renderAdminPage();
         return;
       }
+      if (currentPage === "widgets") {
+        renderWidgetsPage();
+        return;
+      }
       renderAboutPage();
+    }
+    function renderWidgetsPage() {
+      $("#infoTitle").textContent=t("widgets");
+      $("#infoContent").innerHTML=`<div class="info-status">${safeText(t("widgetsMobileOnly"))}</div>`;
     }
     function renderAboutPage() {
       const features = ["aboutFeatureCountdown","aboutFeatureCustomize","aboutFeatureLanguage","aboutFeatureAccounts"];
       const isV1_1=APP_VERSION==="1.1.0";
-      const releaseNotes = isV1_1
-        ? ["versionNoteUpdates","versionNoteNotifications","versionNoteAdmin"]
+      const isV1_0=APP_VERSION==="1.0.0";
+      const installedNotes=localStorage.getItem("momento-installed-release-notes") || "";
+      const publishedNotes=latestUpdate?.version===APP_VERSION ? latestUpdate.notes : "";
+      const dynamicNotes=(installedNotes || publishedNotes).split(/\r?\n/).map((note)=>note.trim()).filter(Boolean);
+      const fallbackNotes = isV1_1
+        ? ["versionNoteUpdates","versionNoteNotifications","versionNoteAdmin","versionNoteDesktopMenu","versionNoteMobileWidgets"]
         : ["versionNoteEvents","versionNoteCustomize","versionNoteAccounts","versionNoteSettings"];
       const list = (keys) => keys.map((key)=>`<li>${safeText(t(key))}</li>`).join("");
+      const notesMarkup=dynamicNotes.length
+        ? dynamicNotes.map((note)=>`<li>${safeText(note)}</li>`).join("")
+        : list(fallbackNotes);
       $("#infoTitle").textContent=t("about");
       $("#infoContent").innerHTML=`
         <article class="info-section">
@@ -1157,8 +1215,8 @@ on conflict do nothing;`;
         <article class="info-section">
           <div class="info-section-heading"><span class="info-section-icon" aria-hidden="true">✦</span><h2>${safeText(t("versionSection"))}</h2></div>
           <span class="version-badge">V${safeText(APP_VERSION)}</span>
-          <p>${safeText(t(isV1_1?"versionIntroV1_1":"versionIntro"))}</p>
-          <ul>${list(releaseNotes)}</ul>
+          <p>${safeText(t(isV1_1?"versionIntroV1_1":isV1_0?"versionIntro":"versionReleaseIntro"))}</p>
+          <ul>${notesMarkup}</ul>
         </article>`;
     }
     function renderUpdatesPage() {
@@ -1310,7 +1368,7 @@ on conflict do nothing;`;
         navigateToAccount(false);
         return;
       }
-      if (["#about","#updates","#notifications","#admin"].includes(location.hash)) {
+      if (["#about","#widgets","#updates","#notifications","#admin"].includes(location.hash)) {
         navigateToInfo(location.hash.slice(1),false);
         return;
       }
@@ -1582,14 +1640,25 @@ on conflict do nothing;`;
       document.querySelectorAll(".filter-chip").forEach((chip)=>chip.classList.toggle("active",chip===button));
       renderList();
     }));
-    $("#homeNav").addEventListener("click",navigateHome);
-    $("#widgetsNav").addEventListener("click",()=>showToast(t("widgetMessage")));
-    $("#toolsNav").addEventListener("click",()=>showToast(t("toolsMessage")));
-    $("#aboutNav").addEventListener("click",()=>navigateToInfo("about"));
+    $("#homeNav").addEventListener("click",()=>{closeDesktopMenu();navigateHome();});
+    $("#widgetsNav").addEventListener("click",()=>{closeDesktopMenu();navigateToInfo("widgets");});
+    $("#toolsNav").addEventListener("click",()=>{closeDesktopMenu();showToast(t("toolsMessage"));});
+    $("#aboutNav").addEventListener("click",()=>{closeDesktopMenu();navigateToInfo("about");});
+    $("#brandMenu").addEventListener("click",()=>{
+      const nav=document.querySelector(".bottom-nav");
+      const open=!nav.classList.contains("open");
+      nav.classList.toggle("open",open);
+      $("#brandMenu").setAttribute("aria-expanded",String(open));
+      $("#brandMenu").title=t(open?"closeMenu":"openMenu");
+      $("#brandMenu").setAttribute("aria-label",t(open?"closeMenu":"openMenu"));
+    });
+    document.addEventListener("click",(event)=>{
+      if (!event.target.closest("#brandMenu,.bottom-nav")) closeDesktopMenu();
+    });
     $("#updatesTop").addEventListener("click",()=>navigateToInfo("updates"));
     $("#notificationsTop").addEventListener("click",()=>navigateToInfo("notifications"));
     window.addEventListener("popstate",syncRoute);
-    document.addEventListener("keydown",(event)=>{if(event.key==="Escape"){closeModal();$("#accountPromptBackdrop").classList.remove("open");}if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="n"){event.preventDefault();requestNewEvent();}});
+    document.addEventListener("keydown",(event)=>{if(event.key==="Escape"){closeModal();closeDesktopMenu();$("#accountPromptBackdrop").classList.remove("open");}if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="n"){event.preventDefault();requestNewEvent();}});
     if (!selectedId) selectedId=events.find((event)=>!isPast(event))?.id || events[0]?.id || null;
     syncRoute();
     translatePage();
