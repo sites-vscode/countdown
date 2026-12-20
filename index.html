@@ -80,6 +80,42 @@
     .version-badge { display:inline-block; margin-top:12px; padding:5px 10px; border-radius:999px; background:var(--blue); color:white; font-size:13px; font-weight:800; }
     .info-status { display:flex; align-items:center; gap:10px; margin:0 0 16px; padding:12px 14px; border-radius:14px; background:var(--surface-2); color:var(--text); font-weight:700; }
     .info-status.available { background:rgba(75,140,255,.16); color:var(--blue); }
+    .tools-grid { display:grid; gap:13px; }
+    .tool-card { display:flex; align-items:center; gap:15px; width:100%; border:1px solid var(--line); border-radius:19px; background:var(--surface); color:var(--text); padding:14px 16px; text-align:left; cursor:pointer; transition:transform .18s, border-color .18s, background .18s; }
+    .tool-card:not(:disabled):hover { transform:translateY(-2px); border-color:rgba(75,140,255,.45); }
+    .tool-card:disabled { opacity:.58; cursor:not-allowed; }
+    .tool-icon { display:grid; place-items:center; flex:none; width:52px; height:52px; border-radius:16px; background:var(--tool-color,#4b8cff); color:#2d2840; font-size:25px; }
+    .tool-copy { min-width:0; flex:1; }
+    .tool-title { display:block; font-size:17px; font-weight:800; }
+    .tool-description { display:block; margin-top:4px; color:var(--muted); font-size:13px; line-height:1.45; }
+    .tool-arrow { color:var(--muted); font-size:22px; }
+    .tool-coming { flex:none; padding:5px 9px; border-radius:999px; background:var(--surface-2); color:var(--muted); font-size:11px; font-weight:800; }
+    .tool-detail { display:grid; gap:16px; }
+    .tool-date-row { display:flex; align-items:center; gap:12px; }
+    .tool-date-field { flex:1; min-width:0; }
+    .tool-date-field label { display:block; margin-bottom:7px; color:var(--muted); font-size:12px; font-weight:800; }
+    .tool-date-field input { width:100%; border:1px solid var(--line); border-radius:14px; background:var(--surface-2); color:var(--text); padding:12px 13px; }
+    .tool-swap { flex:none; width:42px; height:42px; margin-top:22px; border:1px solid var(--line); border-radius:14px; background:var(--surface-2); color:var(--text); cursor:pointer; font-size:20px; }
+    .tool-duration-card, .tool-age-card, .tool-year-card { padding:22px; border-radius:24px; color:#352157; }
+    .tool-duration-card { background:#b7a6ff; }
+    .tool-age-card { background:#ff97b2; }
+    .tool-year-card { background:#83f0c7; }
+    .tool-card-label { display:block; font-size:12px; font-weight:850; letter-spacing:.12em; text-transform:uppercase; }
+    .tool-big { display:flex; align-items:flex-end; gap:9px; margin:15px 0 5px; }
+    .tool-big strong { font-size:70px; line-height:.9; letter-spacing:-.08em; }
+    .tool-big span { margin-bottom:7px; font-size:18px; font-weight:800; }
+    .tool-card-subtitle { margin:0; font-size:14px; font-weight:750; }
+    .tool-progress { height:8px; overflow:hidden; margin-top:16px; border-radius:999px; background:rgba(255,255,255,.55); }
+    .tool-progress > span { display:block; height:100%; border-radius:inherit; background:#8f2949; transition:width .35s ease; }
+    .tool-year-card .tool-progress > span { background:#087a57; }
+    .tool-result-grid { overflow:hidden; border:1px solid var(--line); border-radius:19px; background:var(--surface); }
+    .tool-result-row { display:flex; align-items:center; justify-content:space-between; gap:15px; min-height:58px; padding:13px 17px; }
+    .tool-result-row + .tool-result-row { border-top:1px solid var(--line); }
+    .tool-result-row span { color:var(--muted); }
+    .tool-result-row strong { text-align:right; }
+    .tool-age-card .tool-progress > span { background:#b52451; }
+    .tool-age-next { display:flex; justify-content:space-between; gap:12px; margin-top:16px; font-size:13px; font-weight:750; }
+    .tool-error { margin:0; color:var(--danger); font-weight:750; }
     .update-card, .notice-card, .admin-card { padding:20px; border:1px solid var(--line); border-radius:19px; background:var(--surface); }
     .update-card h2, .notice-card h2, .admin-card h2 { margin:0; font-size:20px; }
     .update-card p, .notice-card p, .admin-card p { color:var(--muted); line-height:1.55; }
@@ -331,6 +367,15 @@
       .big-count { font-size:76px; }
       .time-pill { font-size:15px; padding:8px 12px; }
       .stats-card { margin-bottom:2px; }
+      .tool-card { gap:11px; padding:12px; }
+      .tool-icon { width:45px; height:45px; border-radius:14px; font-size:22px; }
+      .tool-title { font-size:15px; }
+      .tool-description { font-size:12px; }
+      .tool-date-row { flex-wrap:wrap; }
+      .tool-date-field { flex-basis:100%; }
+      .tool-swap { margin:-3px 0 0 auto; }
+      .tool-duration-card, .tool-age-card, .tool-year-card { padding:18px; }
+      .tool-big strong { font-size:58px; }
       .bottom-nav { position:fixed; z-index:3; display:flex; left:0; right:0; bottom:0; gap:1px; justify-content:space-around; padding:4px 5px max(5px,env(safe-area-inset-bottom)); border:0; border-radius:0; background:#1b1d25; box-shadow:none; border-top:1px solid var(--line); }
       .bottom-nav button { flex:1; min-width:0; border:0; background:transparent; color:var(--muted); font-size:9px; line-height:1.1; font-weight:700; cursor:pointer; padding:2px 0; }
       .bottom-nav button > span:not(.notification-badge) { display:block; font-size:15px; line-height:1; margin-bottom:1px; }
@@ -477,6 +522,19 @@
       about:"Sobre o app",
       openMenu:"Abrir menu",closeMenu:"Fechar menu",
       updates:"Atualizações",notifications:"Notificações",adminArea:"Área administrativa",
+      toolsTitle:"Ferramentas de contagem",celebrateBirthday:"Comemorar aniversário",
+      celebrateBirthdayDescription:"Mensagens prontas para amigos, família e pessoas queridas.",
+      ageCalculator:"Calculadora de idade",ageCalculatorDescription:"Idade exata, estatísticas da vida e próximo aniversário.",
+      daysBetweenDates:"Dias entre datas",daysBetweenDatesDescription:"Conte os dias entre duas datas.",
+      importantDays:"Dias importantes",importantDaysDescription:"Esportes, filmes, tecnologia e dias do mundo.",
+      dayOfYear:"Dia do ano",dayOfYearDescription:"Número do dia e progresso de qualquer data.",
+      publicHolidays:"Feriados públicos",publicHolidaysDescription:"Consulte feriados e adicione-os como eventos.",
+      vacationCalculator:"Calculadora de férias",vacationCalculatorDescription:"Férias remuneradas e feriados públicos úteis.",
+      comingSoon:"Em breve",from:"De",to:"Até",duration:"Duração",monthsAndDays:"Meses e dias",
+      weeks:"Semanas",hours:"Horas",minutes:"Minutos",date:"Data",day:"Dia",months:"meses",done:"concluído",
+      daysLeftThisYear:"Dias restantes neste ano",week:"Semana",remainingWeekends:"Fins de semana restantes",
+      dateOfBirth:"Data de nascimento",yourAge:"Sua idade",nextBirthday:"Próximo aniversário",
+      lifetime:"Tempo de vida",years:"anos",days:"dias",invalidDate:"Informe uma data válida.",
       updateAvailable:"Uma nova versão está disponível.",updateCurrent:"Você está usando a versão atual.",updateLoading:"Verificando atualizações...",updateError:"Não foi possível verificar atualizações.",
       currentVersion:"Versão atual",latestVersion:"Versão disponível",downloadInstall:"Baixar e instalar",
       updateDownload:"Baixando atualização...",updateDownloadDetail:"Preparando o arquivo da nova versão.",
@@ -509,6 +567,7 @@
       versionNoteNotifications:"Aba de notificações com avisos publicados.",
       versionNoteAdmin:"Área administrativa protegida para publicar atualizações e avisos.",
       versionNoteDesktopMenu:"Menu lateral no desktop, acionado pela logo e sem alterar o conteúdo.",
+      versionNoteTools:"Ferramentas de contagem: dias entre datas, dia do ano e calculadora de idade.",
       saveEventsPromptTitle:"Não perca seus eventos",saveEventsPrompt:"Faça login ou cadastre-se para não perder seus eventos.",
       notNow:"Agora não",loginOrSignup:"Fazer Login/Cadastre-se",login:"Fazer login",signup:"Criar conta",
       cloudSetup:"Sincronização na nuvem",cloudSetupInfo:"O projeto Supabase já está configurado. Você pode alterar os dados abaixo.",
@@ -537,6 +596,19 @@
       about:"About the app",
       openMenu:"Open menu",closeMenu:"Close menu",
       updates:"Updates",notifications:"Notifications",adminArea:"Admin area",
+      toolsTitle:"Countdown tools",celebrateBirthday:"Celebrate a birthday",
+      celebrateBirthdayDescription:"Ready-made messages for friends, family, and loved ones.",
+      ageCalculator:"Age calculator",ageCalculatorDescription:"Exact age, lifetime stats, and next birthday.",
+      daysBetweenDates:"Days between dates",daysBetweenDatesDescription:"Count the days between any two dates.",
+      importantDays:"Important days",importantDaysDescription:"Sports, film, tech, and world days.",
+      dayOfYear:"Day of the year",dayOfYearDescription:"Day number and progress for any date.",
+      publicHolidays:"Public holidays",publicHolidaysDescription:"Browse holidays and add them as events.",
+      vacationCalculator:"Vacation calculator",vacationCalculatorDescription:"Paid leave and weekday public holidays.",
+      comingSoon:"Coming soon",from:"From",to:"To",duration:"Duration",monthsAndDays:"Months & days",
+      weeks:"Weeks",hours:"Hours",minutes:"Minutes",date:"Date",day:"Day",months:"months",done:"done",
+      daysLeftThisYear:"Days left this year",week:"Week",remainingWeekends:"Remaining weekends",
+      dateOfBirth:"Date of birth",yourAge:"Your age",nextBirthday:"Next birthday",
+      lifetime:"Lifetime",years:"years",days:"days",invalidDate:"Enter a valid date.",
       updateAvailable:"A new version is available.",updateCurrent:"You are using the current version.",updateLoading:"Checking for updates...",updateError:"Could not check for updates.",
       currentVersion:"Current version",latestVersion:"Available version",downloadInstall:"Download and install",
       updateDownload:"Downloading update...",updateDownloadDetail:"Preparing the new app version.",
@@ -569,6 +641,7 @@
       versionNoteNotifications:"Notifications tab with published notices.",
       versionNoteAdmin:"Protected admin area for publishing updates and notices.",
       versionNoteDesktopMenu:"Desktop side menu opened from the logo without shifting page content.",
+      versionNoteTools:"Countdown tools: days between dates, day of the year, and age calculator.",
       saveEventsPromptTitle:"Keep your events safe",saveEventsPrompt:"Log in or create an account so you don't lose your events.",
       notNow:"Not now",loginOrSignup:"Log In / Sign Up",login:"Log in",signup:"Create account",
       cloudSetup:"Cloud sync",cloudSetupInfo:"The Supabase project is configured. You can change its settings below.",
@@ -593,9 +666,19 @@
     const palette = ["#cf2862","#ed78bd","#a957c9","#2478ed","#f5a000","#058f80","#e34b59","#8259df"];
     const categories = ["exam","birthday","travel","holiday","other"];
     const categoryEmojis = {exam:"🎓",birthday:"🎂",travel:"✈️",holiday:"🎁",other:"✨"};
+    const toolDefinitions = [
+      {id:"birthday",icon:"🎂",color:"#ffd66b",title:"celebrateBirthday",description:"celebrateBirthdayDescription",available:false},
+      {id:"age",icon:"🎂",color:"#ff97b2",title:"ageCalculator",description:"ageCalculatorDescription",available:true},
+      {id:"days",icon:"📅",color:"#b7a6ff",title:"daysBetweenDates",description:"daysBetweenDatesDescription",available:true},
+      {id:"important",icon:"☆",color:"#ff9fa8",title:"importantDays",description:"importantDaysDescription",available:false},
+      {id:"year",icon:"◴",color:"#83f0c7",title:"dayOfYear",description:"dayOfYearDescription",available:true},
+      {id:"holidays",icon:"⚑",color:"#86baff",title:"publicHolidays",description:"publicHolidaysDescription",available:false},
+      {id:"vacation",icon:"☀",color:"#ffd66b",title:"vacationCalculator",description:"vacationCalculatorDescription",available:false}
+    ];
     let lang = localStorage.getItem("momento-lang") || "pt";
     let activeFilter = "all";
     let selectedId = null;
+    let selectedTool = null;
     let currentPage = "home";
     let authMode = "login";
     let theme = localStorage.getItem("momento-theme") || "dark";
@@ -772,6 +855,49 @@ on conflict do nothing;`;
       const [year, month, day] = event.date.split("-").map(Number);
       const [hour, minute] = event.time.split(":").map(Number);
       return new Date(year, month-1, day, hour, minute || 0, 0, 0);
+    };
+    const parseToolDate = (value) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) return null;
+      const [year,month,day]=value.split("-").map(Number);
+      const date=new Date(year,month-1,day);
+      return date.getFullYear()===year && date.getMonth()==month-1 && date.getDate()==day ? date : null;
+    };
+    const utcDate = (date) => Date.UTC(date.getFullYear(),date.getMonth(),date.getDate());
+    const toolDateDiff = (start,end) => Math.round(Math.abs(utcDate(end)-utcDate(start))/86400000);
+    const addToolMonths = (date,months) => {
+      const originalDay=date.getDate();
+      const result=new Date(date.getFullYear(),date.getMonth()+months,1);
+      const lastDay=new Date(result.getFullYear(),result.getMonth()+1,0).getDate();
+      result.setDate(Math.min(originalDay,lastDay));
+      return result;
+    };
+    const calendarDifference = (start,end) => {
+      let months=(end.getFullYear()-start.getFullYear())*12+end.getMonth()-start.getMonth();
+      if (end.getDate()<start.getDate()) months--;
+      const anchor=addToolMonths(start,months);
+      const days=toolDateDiff(anchor,end);
+      return {years:Math.floor(months/12),months:months%12,days};
+    };
+    const isoWeekNumber = (date) => {
+      const target=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
+      const day=(target.getUTCDay()+6)%7;
+      target.setUTCDate(target.getUTCDate()-day+3);
+      const firstThursday=new Date(Date.UTC(target.getUTCFullYear(),0,4));
+      const firstDay=(firstThursday.getUTCDay()+6)%7;
+      firstThursday.setUTCDate(firstThursday.getUTCDate()-firstDay+3);
+      return 1+Math.round((target-firstThursday)/604800000);
+    };
+    const remainingWeekendPairs = (date) => {
+      const end=new Date(date.getFullYear(),11,31);
+      let saturday=new Date(date);
+      while (saturday.getDay()!==6) saturday.setDate(saturday.getDate()+1);
+      if (saturday<=date) saturday.setDate(saturday.getDate()+7);
+      let count=0;
+      while (saturday<=end) {
+        count++;
+        saturday.setDate(saturday.getDate()+7);
+      }
+      return count;
     };
     const fmtDate = (date, options) => new Intl.DateTimeFormat(lang === "pt" ? "pt-BR" : "en-US", options).format(date);
     const loadEvents = (storageKey = "momento-events") => {
@@ -1018,7 +1144,7 @@ on conflict do nothing;`;
       if (languageSelect) languageSelect.value=lang;
       render();
       if (currentPage === "account") renderAccountPage();
-      if (["about","updates","notifications","admin"].includes(currentPage)) renderInfoPage();
+      if (["about","tools","updates","notifications","admin"].includes(currentPage)) renderInfoPage();
     }
     function cardMarkup(event) {
       const date = tDate(event);
@@ -1108,8 +1234,9 @@ on conflict do nothing;`;
     function render() {
       $("#layout").classList.toggle("detail-view", currentPage === "detail");
       $("#layout").classList.toggle("account-view", currentPage === "account");
-      $("#layout").classList.toggle("info-view", ["about","updates","notifications","admin"].includes(currentPage));
+      $("#layout").classList.toggle("info-view", ["about","tools","updates","notifications","admin"].includes(currentPage));
       const activeNav = currentPage === "about" ? "aboutNav"
+        : currentPage === "tools" ? "toolsNav"
         : currentPage === "home" || currentPage === "detail" ? "homeNav" : "";
       document.querySelectorAll(".bottom-nav button").forEach((button)=>button.classList.toggle("active",button.id===activeNav));
       $("#settingsTop").classList.toggle("active",currentPage==="account");
@@ -1137,6 +1264,7 @@ on conflict do nothing;`;
     }
     function navigateHome() {
       currentPage = "home";
+      selectedTool = null;
       history.replaceState({ page:"home" }, "", `${location.pathname}${location.search}`);
       render();
       window.scrollTo({ top:0, behavior:"smooth" });
@@ -1149,14 +1277,46 @@ on conflict do nothing;`;
       window.scrollTo({ top:0, behavior:"smooth" });
     }
     function navigateToInfo(page, addHistory = true) {
-      if (!["about","updates","notifications","admin"].includes(page)) return;
+      if (!["about","tools","updates","notifications","admin"].includes(page)) return;
+      if (page === "tools") {
+        navigateToTools(addHistory);
+        return;
+      }
       currentPage = page;
+      selectedTool = null;
       if (addHistory) history.pushState({ page }, "", `#${page}`);
       render();
       renderInfoPage();
       window.scrollTo({ top:0, behavior:"smooth" });
     }
+    function navigateToTools(addHistory = true) {
+      currentPage = "tools";
+      selectedTool = null;
+      if (addHistory) history.pushState({ page:"tools" }, "", "#tools");
+      render();
+      renderInfoPage();
+      window.scrollTo({ top:0, behavior:"smooth" });
+    }
+    function navigateToTool(id, addHistory = true) {
+      const tool=toolDefinitions.find((item)=>item.id===id && item.available);
+      if (!tool) return;
+      currentPage = "tools";
+      selectedTool = id;
+      if (addHistory) history.pushState({ page:"tools", tool:id }, "", `#tools/${encodeURIComponent(id)}`);
+      render();
+      renderInfoPage();
+      window.scrollTo({ top:0, behavior:"smooth" });
+    }
+    function navigateBackFromInfo() {
+      if (currentPage==="tools" && selectedTool) navigateToTools();
+      else navigateHome();
+    }
     function renderInfoPage() {
+      if (currentPage === "tools") {
+        if (selectedTool) renderToolDetail();
+        else renderToolsPage();
+        return;
+      }
       if (currentPage === "updates") {
         renderUpdatesPage();
         return;
@@ -1171,6 +1331,160 @@ on conflict do nothing;`;
       }
       renderAboutPage();
     }
+    function renderToolsPage() {
+      $("#infoTitle").textContent=t("toolsTitle");
+      $("#infoContent").innerHTML=`<div class="tools-grid">${toolDefinitions.map((tool)=>`
+        <button type="button" class="tool-card" data-tool="${tool.id}" style="--tool-color:${tool.color}" ${tool.available?"":"disabled aria-disabled=\"true\""}>
+          <span class="tool-icon" aria-hidden="true">${tool.icon}</span>
+          <span class="tool-copy"><span class="tool-title">${safeText(t(tool.title))}</span><span class="tool-description">${safeText(t(tool.description))}</span></span>
+          ${tool.available?`<span class="tool-arrow" aria-hidden="true">›</span>`:`<span class="tool-coming">${safeText(t("comingSoon"))}</span>`}
+        </button>`).join("")}</div>`;
+      document.querySelectorAll(".tool-card[data-tool]").forEach((card)=>{
+        const tool=toolDefinitions.find((item)=>item.id===card.dataset.tool);
+        if (tool?.available) card.addEventListener("click",()=>navigateToTool(tool.id));
+      });
+    }
+    function renderToolDetail() {
+      const tool=toolDefinitions.find((item)=>item.id===selectedTool && item.available);
+      if (!tool) { renderToolsPage(); return; }
+      $("#infoTitle").textContent=t(tool.title);
+      if (selectedTool==="days") renderDaysBetweenTool();
+      else if (selectedTool==="year") renderYearTool();
+      else if (selectedTool==="age") renderAgeTool();
+    }
+    function renderDaysBetweenTool() {
+      const today=new Date();
+      const target=new Date(today); target.setDate(target.getDate()+70);
+      $("#infoContent").innerHTML=`
+        <div class="tool-detail">
+          <div class="tool-date-row">
+            <div class="tool-date-field"><label for="toolFrom">${safeText(t("from"))}</label><input id="toolFrom" type="date" value="${localDate(today)}"></div>
+            <button type="button" class="tool-swap" id="toolSwap" aria-label="↕">↕</button>
+            <div class="tool-date-field"><label for="toolTo">${safeText(t("to"))}</label><input id="toolTo" type="date" value="${localDate(target)}"></div>
+          </div>
+          <p class="tool-error" id="toolDaysError" hidden></p>
+          <div class="tool-duration-card">
+            <span class="tool-card-label">${safeText(t("duration"))}</span>
+            <div class="tool-big"><strong id="toolDurationBig">0</strong><span id="toolDurationLabel">${safeText(t("days"))}</span></div>
+          </div>
+          <div class="tool-result-grid">
+            <div class="tool-result-row"><span>${safeText(t("monthsAndDays"))}</span><strong id="toolMonthsDays">-</strong></div>
+            <div class="tool-result-row"><span>${safeText(t("weeks"))}</span><strong id="toolWeeks">-</strong></div>
+            <div class="tool-result-row"><span>${safeText(t("hours"))}</span><strong id="toolHours">-</strong></div>
+            <div class="tool-result-row"><span>${safeText(t("minutes"))}</span><strong id="toolMinutes">-</strong></div>
+          </div>
+        </div>`;
+      const calculate=()=>{
+        const start=parseToolDate($("#toolFrom").value);
+        const end=parseToolDate($("#toolTo").value);
+        const error=$("#toolDaysError");
+        if (!start || !end) {
+          error.hidden=false; error.textContent=t("invalidDate"); return;
+        }
+        error.hidden=true;
+        const earlier=start<=end?start:end;
+        const later=start<=end?end:start;
+        const total=toolDateDiff(earlier,later);
+        const parts=calendarDifference(earlier,later);
+        const monthText=parts.years?`${parts.years} ${t("years")}, `:"";
+        $("#toolDurationBig").textContent=total.toLocaleString(lang==="pt"?"pt-BR":"en-US");
+        $("#toolMonthsDays").textContent=`${monthText}${parts.months} ${t("months")}, ${parts.days} ${t("days")}`;
+        $("#toolWeeks").textContent=Math.floor(total/7).toLocaleString(lang==="pt"?"pt-BR":"en-US");
+        $("#toolHours").textContent=(total*24).toLocaleString(lang==="pt"?"pt-BR":"en-US");
+        $("#toolMinutes").textContent=(total*1440).toLocaleString(lang==="pt"?"pt-BR":"en-US");
+      };
+      $("#toolFrom").addEventListener("change",calculate);
+      $("#toolTo").addEventListener("change",calculate);
+      $("#toolSwap").addEventListener("click",()=>{
+        const from=$("#toolFrom").value;
+        $("#toolFrom").value=$("#toolTo").value;
+        $("#toolTo").value=from;
+        calculate();
+      });
+      calculate();
+    }
+    function renderYearTool() {
+      $("#infoContent").innerHTML=`
+        <div class="tool-detail">
+          <div class="tool-date-field"><label for="toolYearDate">${safeText(t("date"))}</label><input id="toolYearDate" type="date" value="${localDate(new Date())}"></div>
+          <p class="tool-error" id="toolYearError" hidden></p>
+          <div class="tool-year-card">
+            <span class="tool-card-label">${safeText(t("day"))}</span>
+            <div class="tool-big"><strong id="toolYearBig">0</strong><span id="toolYearFraction">/365</span></div>
+            <div class="tool-progress"><span id="toolYearProgress" style="width:0"></span></div>
+            <p class="tool-card-subtitle" id="toolYearDone"></p>
+          </div>
+          <div class="tool-result-grid">
+            <div class="tool-result-row"><span>${safeText(t("daysLeftThisYear"))}</span><strong id="toolYearLeft">-</strong></div>
+            <div class="tool-result-row"><span>${safeText(t("week"))}</span><strong id="toolYearWeek">-</strong></div>
+            <div class="tool-result-row"><span>${safeText(t("remainingWeekends"))}</span><strong id="toolYearWeekend">-</strong></div>
+          </div>
+        </div>`;
+      const calculate=()=>{
+        const date=parseToolDate($("#toolYearDate").value);
+        const error=$("#toolYearError");
+        if (!date) {
+          error.hidden=false; error.textContent=t("invalidDate"); return;
+        }
+        error.hidden=true;
+        const first=new Date(date.getFullYear(),0,1);
+        const dayNumber=toolDateDiff(first,date)+1;
+        const daysInYear=new Date(date.getFullYear(),1,29).getMonth()===1?366:365;
+        const daysLeft=daysInYear-dayNumber;
+        const progress=(dayNumber/daysInYear)*100;
+        $("#toolYearBig").textContent=dayNumber;
+        $("#toolYearFraction").textContent=`/${daysInYear}`;
+        $("#toolYearProgress").style.width=`${progress}%`;
+        $("#toolYearDone").textContent=`${progress.toFixed(1)}% ${t("done")}`;
+        $("#toolYearLeft").textContent=daysLeft;
+        $("#toolYearWeek").textContent=isoWeekNumber(date);
+        $("#toolYearWeekend").textContent=remainingWeekendPairs(date);
+      };
+      $("#toolYearDate").addEventListener("change",calculate);
+      calculate();
+    }
+    function renderAgeTool() {
+      $("#infoContent").innerHTML=`
+        <div class="tool-detail">
+          <div class="tool-date-field"><label for="toolBirthDate">${safeText(t("dateOfBirth"))}</label><input id="toolBirthDate" type="date" value="2011-07-23"></div>
+          <div id="toolAgeOutput"></div>
+        </div>`;
+      const calculate=()=>{
+        const birth=parseToolDate($("#toolBirthDate").value);
+        const today=new Date(); today.setHours(0,0,0,0);
+        const output=$("#toolAgeOutput");
+        if (!birth || birth>today) {
+          output.innerHTML=`<p class="tool-error">${safeText(t("invalidDate"))}</p>`;
+          return;
+        }
+        const age=calendarDifference(birth,today);
+        const lastBirthday=new Date(today.getFullYear(),birth.getMonth(),birth.getDate());
+        if (lastBirthday>today) lastBirthday.setFullYear(lastBirthday.getFullYear()-1);
+        const nextBirthday=new Date(today.getFullYear(),birth.getMonth(),birth.getDate());
+        if (nextBirthday<=today) nextBirthday.setFullYear(nextBirthday.getFullYear()+1);
+        const cycleDays=toolDateDiff(lastBirthday,nextBirthday);
+        const ageProgress=cycleDays?Math.min(100,toolDateDiff(lastBirthday,today)/cycleDays*100):0;
+        const lifetimeDays=toolDateDiff(birth,today);
+        const untilBirthday=toolDateDiff(today,nextBirthday);
+        output.innerHTML=`
+          <div class="tool-age-card">
+            <span class="tool-card-label">${safeText(t("yourAge"))}</span>
+            <div class="tool-big"><strong>${age.years}</strong><span>${safeText(t("years"))}</span></div>
+            <p class="tool-card-subtitle">${age.years} ${safeText(t("years"))}, ${age.months} ${safeText(t("months"))}, ${age.days} ${safeText(t("days"))}</p>
+            <div class="tool-progress"><span style="width:${ageProgress}%"></span></div>
+            <div class="tool-age-next"><span>${safeText(t("nextBirthday"))} · ${fmtDate(nextBirthday,{day:"numeric",month:"short"})}</span><strong>${untilBirthday} ${safeText(t("days"))}</strong></div>
+          </div>
+          <div class="settings-section-label">${safeText(t("lifetime"))}</div>
+          <div class="tool-result-grid">
+            <div class="tool-result-row"><span>${safeText(t("days"))}</span><strong>${lifetimeDays.toLocaleString(lang==="pt"?"pt-BR":"en-US")}</strong></div>
+            <div class="tool-result-row"><span>${safeText(t("weeks"))}</span><strong>${Math.floor(lifetimeDays/7).toLocaleString(lang==="pt"?"pt-BR":"en-US")}</strong></div>
+            <div class="tool-result-row"><span>${safeText(t("hours"))}</span><strong>${(lifetimeDays*24).toLocaleString(lang==="pt"?"pt-BR":"en-US")}</strong></div>
+            <div class="tool-result-row"><span>${safeText(t("minutes"))}</span><strong>${(lifetimeDays*1440).toLocaleString(lang==="pt"?"pt-BR":"en-US")}</strong></div>
+          </div>`;
+      };
+      $("#toolBirthDate").addEventListener("change",calculate);
+      calculate();
+    }
     function renderAboutPage() {
       const features = ["aboutFeatureCountdown","aboutFeatureCustomize","aboutFeatureLanguage","aboutFeatureAccounts"];
       const isV1_1=APP_VERSION==="1.1.0";
@@ -1179,7 +1493,7 @@ on conflict do nothing;`;
       const publishedNotes=latestUpdate?.version===APP_VERSION ? latestUpdate.notes : "";
       const dynamicNotes=(installedNotes || publishedNotes).split(/\r?\n/).map((note)=>note.trim()).filter(Boolean);
       const fallbackNotes = isV1_1
-        ? ["versionNoteUpdates","versionNoteNotifications","versionNoteAdmin","versionNoteDesktopMenu"]
+        ? ["versionNoteUpdates","versionNoteNotifications","versionNoteAdmin","versionNoteDesktopMenu","versionNoteTools"]
         : ["versionNoteEvents","versionNoteCustomize","versionNoteAccounts","versionNoteSettings"];
       const list = (keys) => keys.map((key)=>`<li>${safeText(t(key))}</li>`).join("");
       const notesMarkup=dynamicNotes.length
@@ -1357,6 +1671,19 @@ on conflict do nothing;`;
         navigateToInfo(location.hash.slice(1),false);
         return;
       }
+      if (location.hash === "#tools") {
+        navigateToTools(false);
+        return;
+      }
+      const toolMatch=location.hash.match(/^#tools\/(.+)$/);
+      if (toolMatch) {
+        let id;
+        try { id=decodeURIComponent(toolMatch[1]); } catch { id=null; }
+        if (id && toolDefinitions.some((tool)=>tool.id===id && tool.available)) {
+          navigateToTool(id,false);
+          return;
+        }
+      }
       const match = location.hash.match(/^#event\/(.+)$/);
       if (match) {
         let id;
@@ -1367,6 +1694,7 @@ on conflict do nothing;`;
         }
       }
       currentPage = "home";
+      selectedTool = null;
       render();
     }
     function showToast(message) {
@@ -1606,7 +1934,7 @@ on conflict do nothing;`;
     $("#newEvent").addEventListener("click",requestNewEvent);
     $("#settingsTop").addEventListener("click",()=>navigateToAccount());
     $("#accountBack").addEventListener("click",navigateHome);
-    $("#infoBack").addEventListener("click",navigateHome);
+    $("#infoBack").addEventListener("click",navigateBackFromInfo);
     $("#skipAccountPrompt").addEventListener("click",()=>{
       $("#accountPromptBackdrop").classList.remove("open");
       openModal();
@@ -1626,7 +1954,7 @@ on conflict do nothing;`;
       renderList();
     }));
     $("#homeNav").addEventListener("click",()=>{closeDesktopMenu();navigateHome();});
-    $("#toolsNav").addEventListener("click",()=>{closeDesktopMenu();showToast(t("toolsMessage"));});
+    $("#toolsNav").addEventListener("click",()=>{closeDesktopMenu();navigateToTools();});
     $("#aboutNav").addEventListener("click",()=>{closeDesktopMenu();navigateToInfo("about");});
     $("#brandMenu").addEventListener("click",()=>{
       const nav=document.querySelector(".bottom-nav");
