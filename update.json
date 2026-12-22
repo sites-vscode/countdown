@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "notes": "Atualizações e notificações no app\nÁrea administrativa protegida por conta\nSistema de download e instalação da nova versão\nMenu lateral no desktop acionado pela logo\nFerramentas de contagem: dias entre datas, dia do ano e calculadora de idade",
+  "version": "1.3.7",
+  "notes": "Botão Ler todas nas notificações\nNotificações temporárias com horário de expiração\nIdioma espanhol\nLembretes do navegador no dia do evento, um dia antes ou uma semana antes\nCódigo promocional removido\nFerramentas de contagem: dias entre datas, dia do ano e calculadora de idade",
   "download_url": "./index.html",
-  "published_at": "2026-12-20T00:00:00.000Z"
+  "published_at": "2026-12-22T00:00:00.000Z"
 }
