@@ -125,6 +125,9 @@
     .update-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
     .notice-card + .notice-card { margin-top:14px; }
     .notice-date { display:block; margin-top:12px; color:var(--muted); font-size:12px; }
+    .notice-actions { display:flex; justify-content:flex-end; margin-bottom:-2px; }
+    .notice-actions button { border:0; background:transparent; color:var(--blue); font-weight:800; cursor:pointer; }
+    .notice-actions button:disabled { color:var(--muted); cursor:not-allowed; }
     .admin-card + .admin-card { margin-top:14px; }
     .admin-card form { margin-top:15px; }
     .admin-card textarea { width:100%; min-height:110px; resize:vertical; border:1px solid var(--line); border-radius:13px; background:var(--surface-2); color:var(--text); padding:12px 13px; font:inherit; }
@@ -178,10 +181,6 @@
     .settings-segment { display:flex; gap:4px; padding:5px; background:var(--surface-2); border-radius:999px; }
     .settings-segment button { flex:1; min-width:0; border:0; border-radius:999px; padding:10px 12px; background:transparent; color:var(--muted); cursor:pointer; }
     .settings-segment button.active { background:var(--blue); color:white; box-shadow:0 3px 12px #4b8cff38; }
-    .settings-promo { display:flex; gap:10px; padding:13px; }
-    .settings-promo input { flex:1; min-width:0; border:1px solid var(--line); border-radius:13px; background:var(--surface-2); color:var(--text); padding:12px; }
-    .settings-promo button:disabled { opacity:.55; cursor:not-allowed; }
-    .promo-hint { color:var(--muted); margin:0; padding:0 16px 14px; font-size:13px; }
     :root[data-theme="light"] .panel:not(.detail-panel) { background:rgba(255,255,255,.94); }
     :root[data-theme="light"] .search,
     :root[data-theme="light"] .modal { background:#fff; color:var(--text); }
@@ -198,7 +197,6 @@
     :root[data-theme="light"] .account-note { background:#edf3ff; color:#000; }
     :root[data-theme="light"] .account-details summary { color:var(--text); }
     :root[data-theme="light"] .bottom-nav { background:#fff; }
-    :root[data-theme="light"] .settings-promo input { background:#f6f7fa; }
     :root[data-theme="light"] .back-button { color:var(--text); background:var(--surface-2); border-color:var(--line); }
     :root[data-theme="light"] .field label,
     :root[data-theme="light"] .field-label { color:#000; }
@@ -487,7 +485,7 @@
         </div>
         <div class="field-row">
           <div class="field"><label for="repeat" data-i18n="repeat">Repetir</label><select id="repeat"><option value="never" data-i18n="never">Nunca</option><option value="yearly" data-i18n="yearly">Todo ano</option></select></div>
-          <div class="field"><label for="reminder" data-i18n="reminder">Lembrete</label><select id="reminder"><option value="none" data-i18n="none">Nenhum</option><option value="day" data-i18n="dayBefore">Um dia antes</option><option value="week" data-i18n="weekBefore">Uma semana antes</option></select></div>
+          <div class="field"><label for="reminder" data-i18n="reminder">Lembrete</label><select id="reminder"><option value="none" data-i18n="none">Nenhum</option><option value="today" data-i18n="todayBefore">No dia do evento</option><option value="day" data-i18n="dayBefore">Um dia antes</option><option value="week" data-i18n="weekBefore">Uma semana antes</option></select></div>
         </div>
         <div class="switch-grid">
           <label class="switch-label"><span data-i18n="pin">Fixar no topo</span><input id="eventPinned" type="checkbox"></label>
@@ -509,10 +507,13 @@
   <script>
     const translations = {
       pt: {
-        brandSubtitle:"Seus momentos importantes",title:"Seus eventos",subtitle:"Acompanhe o tempo até os seus próximos momentos.",newEvent:"＋ Novo evento",search:"⌕  Buscar eventos...",sort:"Ordenar eventos",all:"Todos",upcoming:"Próximos",past:"Passados",favorites:"♥ Favoritos",upcomingEvents:"Próximos eventos",pastEvents:"Eventos passados",noEvents:"Nenhum evento por aqui. Que tal criar o primeiro?",noSearch:"Nenhum evento encontrado.",daysLeft:"dias restantes",daysAgo:"dias atrás",dayLeft:"dia restante",dayAgo:"dia atrás",upcomingStatus:"A caminho",passedStatus:"Já aconteceu",today:"É hoje!",in:"Faltam",ago:"Há",hours:"HORAS",weeks:"SEMANAS",weekends:"FINS DE SEMANA",countdown:"CONTAGEM REGRESSIVA",countup:"TEMPO DECORRIDO",addWidget:"⊞ Widget",edit:"✎ Editar",delete:"Excluir",back:"Voltar",eventName:"Nome do evento",date:"Data",time:"Horário",eventEmoji:"Emoji do evento",emojiPlaceholder:"Escolha qualquer emoji",color:"Cor",category:"Categoria",repeat:"Repetir",never:"Nunca",yearly:"Todo ano",reminder:"Lembrete",none:"Nenhum",dayBefore:"Um dia antes",weekBefore:"Uma semana antes",pin:"Fixar no topo",favorite:"Favorito",cancel:"Cancelar",save:"Salvar evento",editEvent:"Editar evento",deleteConfirm:"Excluir este evento?",saved:"Evento salvo!",deleted:"Evento excluído.",widgetMessage:"Em breve: seus widgets personalizáveis.",toolsMessage:"Dica: toque em um evento para ver a contagem detalhada.",exam:"Estudo",birthday:"Aniversário",travel:"Viagem",holiday:"Comemoração",other:"Outro",hoursShort:"h",minutesShort:"min",secondsShort:"s",progress:"PROGRESSO",starting:"Criado",todayLabel:"Hoje",addNew:"Adicionar",home:"Início",widgets:"Widgets",tools:"Ferramentas",emptyDetail:"Escolha um evento para ver a contagem.",sortAsc:"Mais próximos primeiro",sortDesc:"Mais distantes primeiro"
+        brandSubtitle:"Seus momentos importantes",title:"Seus eventos",subtitle:"Acompanhe o tempo até os seus próximos momentos.",newEvent:"＋ Novo evento",search:"⌕  Buscar eventos...",sort:"Ordenar eventos",all:"Todos",upcoming:"Próximos",past:"Passados",favorites:"♥ Favoritos",upcomingEvents:"Próximos eventos",pastEvents:"Eventos passados",noEvents:"Nenhum evento por aqui. Que tal criar o primeiro?",noSearch:"Nenhum evento encontrado.",daysLeft:"dias restantes",daysAgo:"dias atrás",dayLeft:"dia restante",dayAgo:"dia atrás",upcomingStatus:"A caminho",passedStatus:"Já aconteceu",today:"É hoje!",in:"Faltam",ago:"Há",hours:"HORAS",weeks:"SEMANAS",weekends:"FINS DE SEMANA",countdown:"CONTAGEM REGRESSIVA",countup:"TEMPO DECORRIDO",addWidget:"⊞ Widget",edit:"✎ Editar",delete:"Excluir",back:"Voltar",eventName:"Nome do evento",date:"Data",time:"Horário",eventEmoji:"Emoji do evento",emojiPlaceholder:"Escolha qualquer emoji",color:"Cor",category:"Categoria",repeat:"Repetir",never:"Nunca",yearly:"Todo ano",reminder:"Lembrete",none:"Nenhum",todayBefore:"No dia do evento",dayBefore:"Um dia antes",weekBefore:"Uma semana antes",pin:"Fixar no topo",favorite:"Favorito",cancel:"Cancelar",save:"Salvar evento",editEvent:"Editar evento",deleteConfirm:"Excluir este evento?",saved:"Evento salvo!",deleted:"Evento excluído.",widgetMessage:"Em breve: seus widgets personalizáveis.",toolsMessage:"Dica: toque em um evento para ver a contagem detalhada.",exam:"Estudo",birthday:"Aniversário",travel:"Viagem",holiday:"Comemoração",other:"Outro",hoursShort:"h",minutesShort:"min",secondsShort:"s",progress:"PROGRESSO",starting:"Criado",todayLabel:"Hoje",addNew:"Adicionar",home:"Início",widgets:"Widgets",tools:"Ferramentas",emptyDetail:"Escolha um evento para ver a contagem.",sortAsc:"Mais próximos primeiro",sortDesc:"Mais distantes primeiro"
       },
       en: {
-        brandSubtitle:"Your important moments",title:"Your events",subtitle:"Keep track of the time until your next big moments.",newEvent:"＋ New event",search:"⌕  Search events...",sort:"Sort events",all:"All",upcoming:"Upcoming",past:"Past",favorites:"♥ Favorites",upcomingEvents:"Upcoming events",pastEvents:"Past events",noEvents:"Nothing here yet. Create your first event!",noSearch:"No events found.",daysLeft:"days left",daysAgo:"days ago",dayLeft:"day left",dayAgo:"day ago",upcomingStatus:"Coming up",passedStatus:"Already happened",today:"It's today!",in:"In",ago:"",hours:"HOURS",weeks:"WEEKS",weekends:"WEEKENDS",countdown:"COUNTDOWN",countup:"TIME ELAPSED",addWidget:"⊞ Widget",edit:"✎ Edit",delete:"Delete",back:"Back",eventName:"Event name",date:"Date",time:"Time",eventEmoji:"Event emoji",emojiPlaceholder:"Choose any emoji",color:"Color",category:"Category",repeat:"Repeat",never:"Never",yearly:"Every year",reminder:"Reminder",none:"None",dayBefore:"One day before",weekBefore:"One week before",pin:"Pin to top",favorite:"Favorite",cancel:"Cancel",save:"Save event",editEvent:"Edit event",deleteConfirm:"Delete this event?",saved:"Event saved!",deleted:"Event deleted.",widgetMessage:"Coming soon: customizable widgets.",toolsMessage:"Tip: select an event to see its detailed countdown.",exam:"Study",birthday:"Birthday",travel:"Travel",holiday:"Celebration",other:"Other",hoursShort:"h",minutesShort:"m",secondsShort:"s",progress:"PROGRESS",starting:"Created",todayLabel:"Today",addNew:"Add new",home:"Home",widgets:"Widgets",tools:"Tools",emptyDetail:"Choose an event to see its countdown.",sortAsc:"Nearest first",sortDesc:"Farthest first"
+        brandSubtitle:"Your important moments",title:"Your events",subtitle:"Keep track of the time until your next big moments.",newEvent:"＋ New event",search:"⌕  Search events...",sort:"Sort events",all:"All",upcoming:"Upcoming",past:"Past",favorites:"♥ Favorites",upcomingEvents:"Upcoming events",pastEvents:"Past events",noEvents:"Nothing here yet. Create your first event!",noSearch:"No events found.",daysLeft:"days left",daysAgo:"days ago",dayLeft:"day left",dayAgo:"day ago",upcomingStatus:"Coming up",passedStatus:"Already happened",today:"It's today!",in:"In",ago:"",hours:"HOURS",weeks:"WEEKS",weekends:"WEEKENDS",countdown:"COUNTDOWN",countup:"TIME ELAPSED",addWidget:"⊞ Widget",edit:"✎ Edit",delete:"Delete",back:"Back",eventName:"Event name",date:"Date",time:"Time",eventEmoji:"Event emoji",emojiPlaceholder:"Choose any emoji",color:"Color",category:"Category",repeat:"Repeat",never:"Never",yearly:"Every year",reminder:"Reminder",none:"None",todayBefore:"On the event day",dayBefore:"One day before",weekBefore:"One week before",pin:"Pin to top",favorite:"Favorite",cancel:"Cancel",save:"Save event",editEvent:"Edit event",deleteConfirm:"Delete this event?",saved:"Event saved!",deleted:"Event deleted.",widgetMessage:"Coming soon: customizable widgets.",toolsMessage:"Tip: select an event to see its detailed countdown.",exam:"Study",birthday:"Birthday",travel:"Travel",holiday:"Celebration",other:"Other",hoursShort:"h",minutesShort:"m",secondsShort:"s",progress:"PROGRESS",starting:"Created",todayLabel:"Today",addNew:"Add new",home:"Home",widgets:"Widgets",tools:"Tools",emptyDetail:"Choose an event to see its countdown.",sortAsc:"Nearest first",sortDesc:"Farthest first"
+      },
+      es: {
+        brandSubtitle:"Tus momentos importantes",title:"Tus eventos",subtitle:"Haz seguimiento del tiempo hasta tus próximos momentos.",newEvent:"＋ Nuevo evento",search:"⌕  Buscar eventos...",sort:"Ordenar eventos",all:"Todos",upcoming:"Próximos",past:"Pasados",favorites:"♥ Favoritos",upcomingEvents:"Próximos eventos",pastEvents:"Eventos pasados",noEvents:"No hay eventos. ¿Quieres crear el primero?",noSearch:"No se encontraron eventos.",daysLeft:"días restantes",daysAgo:"días atrás",dayLeft:"día restante",dayAgo:"día atrás",upcomingStatus:"Próximo",passedStatus:"Ya ocurrió",today:"¡Es hoy!",in:"Faltan",ago:"Hace",hours:"HORAS",weeks:"SEMANA",weekends:"FINES DE SEMANA",countdown:"CUENTA REGRESIVA",countup:"TIEMPO TRANSCURRIDO",addWidget:"⊞ Widget",edit:"✎ Editar",delete:"Eliminar",back:"Volver",eventName:"Nombre del evento",date:"Fecha",time:"Hora",eventEmoji:"Emoji del evento",emojiPlaceholder:"Elige cualquier emoji",color:"Color",category:"Categoría",repeat:"Repetir",never:"Nunca",yearly:"Cada año",reminder:"Recordatorio",none:"Ninguno",todayBefore:"El día del evento",dayBefore:"Un día antes",weekBefore:"Una semana antes",pin:"Fijar arriba",favorite:"Favorito",cancel:"Cancelar",save:"Guardar evento",editEvent:"Editar evento",deleteConfirm:"¿Eliminar este evento?",saved:"¡Evento guardado!",deleted:"Evento eliminado.",widgetMessage:"Próximamente: widgets personalizables.",toolsMessage:"Consejo: toca un evento para ver la cuenta detallada.",exam:"Estudio",birthday:"Cumpleaños",travel:"Viaje",holiday:"Celebración",other:"Otro",hoursShort:"h",minutesShort:"min",secondsShort:"s",progress:"PROGRESO",starting:"Creado",todayLabel:"Hoy",addNew:"Agregar",home:"Inicio",widgets:"Widgets",tools:"Herramientas",emptyDetail:"Elige un evento para ver la cuenta.",sortAsc:"Más cercanos primero",sortDesc:"Más lejanos primero"
       }
     };
     Object.assign(translations.pt, {
@@ -542,6 +543,7 @@
       updateRestart:"Reiniciando app...",updateRestartDetail:"O Momento será aberto novamente em instantes.",
       updateFailed:"Não foi possível baixar a atualização.",updateNoNotes:"Nenhuma nota foi publicada para esta versão.",
       noNotifications:"Nenhum aviso publicado.",notificationsLoading:"Carregando avisos...",
+      readAll:"Ler todas",notificationPermissionDenied:"As notificações do navegador foram negadas.",notificationUnsupported:"Este navegador não suporta notificações.",eventReminder:"Lembrete de evento",
       adminLogin:"Acesso administrativo",adminLoginInfo:"Entre com uma conta autorizada como administradora.",
       adminDenied:"Esta conta não tem acesso administrativo.",adminChecking:"Verificando permissões...",
       publishUpdate:"Publicar atualização",publishNotice:"Publicar aviso",version:"Versão",notes:"O que mudou",downloadUrl:"URL do arquivo no GitHub Pages",
@@ -558,6 +560,7 @@
       versionSection:"Atualizações",versionCurrent:"Versão atual",
       versionIntro:"V1.0.0 — lançamento inicial do Momento.",
       versionIntroV1_1:"V1.1.0 — atualizações, notificações e área administrativa.",
+      versionIntroV1_3_7:"V1.3.7 — notificações temporárias, espanhol e lembretes do navegador.",
       versionReleaseIntro:"Esta versão inclui as atualizações mostradas abaixo.",
       versionNoteEvents:"Criação e organização de eventos com contagem regressiva e progressiva.",
       versionNoteCustomize:"Personalização com emoji, cores, categorias, favoritos e repetição anual.",
@@ -568,6 +571,10 @@
       versionNoteAdmin:"Área administrativa protegida para publicar atualizações e avisos.",
       versionNoteDesktopMenu:"Menu lateral no desktop, acionado pela logo e sem alterar o conteúdo.",
       versionNoteTools:"Ferramentas de contagem: dias entre datas, dia do ano e calculadora de idade.",
+      versionNoteNotificationsRead:"Botão Ler todas para limpar a quantidade de notificações.",
+      versionNoteTemporaryNotices:"Notificações temporárias que desaparecem no horário escolhido.",
+      versionNoteSpanish:"Suporte ao idioma espanhol.",
+      versionNoteReminders:"Notificações do navegador para lembretes no mesmo dia, um dia antes ou uma semana antes.",
       saveEventsPromptTitle:"Não perca seus eventos",saveEventsPrompt:"Faça login ou cadastre-se para não perder seus eventos.",
       notNow:"Agora não",loginOrSignup:"Fazer Login/Cadastre-se",login:"Fazer login",signup:"Criar conta",
       cloudSetup:"Sincronização na nuvem",cloudSetupInfo:"O projeto Supabase já está configurado. Você pode alterar os dados abaixo.",
@@ -579,7 +586,7 @@
       email:"E-mail",password:"Senha",authConfigNeeded:"Configure a conexão Supabase na seção abaixo antes de entrar.",
       syncedNow:"Sincronizado · agora",notConnected:"Entre na sua conta para sincronizar eventos.",
       deleteAccount:"Excluir minha conta",deleteAccountConfirm:"Excluir sua conta e todos os eventos salvos na nuvem? Esta ação não pode ser desfeita.",
-      deleteAccountError:"Não foi possível excluir a conta.",light:"Claro",dark:"Escuro",portuguese:"Português",englishLanguage:"English",
+      deleteAccountError:"Não foi possível excluir a conta.",light:"Claro",dark:"Escuro",portuguese:"Português",englishLanguage:"English",spanish:"Español",
       syncPending:"Ainda não sincronizado",lastSynced:"Última sincronização",accountDeleted:"Conta excluída.",
       promoCode:"CÓDIGO PROMOCIONAL",enterPromo:"Digite o código",apply:"Aplicar",promoUnavailable:"Códigos promocionais ainda não estão disponíveis.",
       cloudSettings:"Configuração da nuvem",
@@ -616,6 +623,7 @@
       updateRestart:"Restarting app...",updateRestartDetail:"Momento will open again in a moment.",
       updateFailed:"Could not download the update.",updateNoNotes:"No release notes were published for this version.",
       noNotifications:"No notices have been published.",notificationsLoading:"Loading notices...",
+      readAll:"Mark all read",notificationPermissionDenied:"Browser notifications were denied.",notificationUnsupported:"This browser does not support notifications.",eventReminder:"Event reminder",
       adminLogin:"Admin access",adminLoginInfo:"Sign in with an account authorized as an administrator.",
       adminDenied:"This account does not have administrator access.",adminChecking:"Checking permissions...",
       publishUpdate:"Publish update",publishNotice:"Publish notice",version:"Version",notes:"What changed",downloadUrl:"GitHub Pages file URL",
@@ -632,6 +640,7 @@
       versionSection:"Updates",versionCurrent:"Current version",
       versionIntro:"V1.0.0 — initial release of Momento.",
       versionIntroV1_1:"V1.1.0 — updates, notifications, and admin area.",
+      versionIntroV1_3_7:"V1.3.7 — temporary notices, Spanish, and browser reminders.",
       versionReleaseIntro:"This version includes the updates shown below.",
       versionNoteEvents:"Create and organize events with countdowns and elapsed-time tracking.",
       versionNoteCustomize:"Customize with emojis, colors, categories, favorites, and yearly repeats.",
@@ -642,6 +651,10 @@
       versionNoteAdmin:"Protected admin area for publishing updates and notices.",
       versionNoteDesktopMenu:"Desktop side menu opened from the logo without shifting page content.",
       versionNoteTools:"Countdown tools: days between dates, day of the year, and age calculator.",
+      versionNoteNotificationsRead:"Read all button to clear the notification count.",
+      versionNoteTemporaryNotices:"Temporary notices that disappear at the selected time.",
+      versionNoteSpanish:"Spanish language support.",
+      versionNoteReminders:"Browser notifications for same-day, one-day-before, or one-week-before reminders.",
       saveEventsPromptTitle:"Keep your events safe",saveEventsPrompt:"Log in or create an account so you don't lose your events.",
       notNow:"Not now",loginOrSignup:"Log In / Sign Up",login:"Log in",signup:"Create account",
       cloudSetup:"Cloud sync",cloudSetupInfo:"The Supabase project is configured. You can change its settings below.",
@@ -653,7 +666,7 @@
       email:"Email",password:"Password",authConfigNeeded:"Configure your Supabase connection in the section below before signing in.",
       syncedNow:"Synced · just now",notConnected:"Sign in to sync your events.",
       deleteAccount:"Delete my account",deleteAccountConfirm:"Delete your account and all events stored in the cloud? This cannot be undone.",
-      deleteAccountError:"Could not delete the account.",light:"Light",dark:"Dark",portuguese:"Português",englishLanguage:"English",
+      deleteAccountError:"Could not delete the account.",light:"Light",dark:"Dark",portuguese:"Português",englishLanguage:"English",spanish:"Español",
       syncPending:"Not synced yet",lastSynced:"Last synced",accountDeleted:"Account deleted.",
       promoCode:"PROMO CODE",enterPromo:"Enter code",apply:"Apply",promoUnavailable:"Promo codes are not available yet.",
       cloudSettings:"Cloud configuration",
@@ -662,6 +675,81 @@
       accountLoggedOut:"You have signed out.",accountPrompt:"Log in to sync your events across devices.",
       invalidConfig:"Enter a valid Supabase URL and public key.",passwordMin:"Password must be at least 6 characters.",
       authError:"Could not authenticate.",syncing:"Syncing..."
+    });
+    Object.assign(translations.es, {
+      account:"Cuenta",accountSubtitle:"Inicia sesión para sincronizar tus eventos.",
+      addEvent:"Agregar evento",settings:"Configuración",cloudAccount:"CUENTA EN LA NUBE",appearance:"APARIENCIA",languageLabel:"IDIOMA",
+      about:"Sobre la app",openMenu:"Abrir menú",closeMenu:"Cerrar menú",
+      updates:"Actualizaciones",notifications:"Notificaciones",adminArea:"Área administrativa",
+      toolsTitle:"Herramientas de cuenta",celebrateBirthday:"Celebrar un cumpleaños",
+      celebrateBirthdayDescription:"Mensajes listos para amigos, familia y seres queridos.",
+      ageCalculator:"Calculadora de edad",ageCalculatorDescription:"Edad exacta, estadísticas de vida y próximo cumpleaños.",
+      daysBetweenDates:"Días entre fechas",daysBetweenDatesDescription:"Cuenta los días entre dos fechas.",
+      importantDays:"Días importantes",importantDaysDescription:"Deportes, cine, tecnología y días mundiales.",
+      dayOfYear:"Día del año",dayOfYearDescription:"Número del día y progreso de cualquier fecha.",
+      publicHolidays:"Días festivos",publicHolidaysDescription:"Consulta días festivos y agrégalos como eventos.",
+      vacationCalculator:"Calculadora de vacaciones",vacationCalculatorDescription:"Vacaciones pagadas y días festivos laborales.",
+      comingSoon:"Próximamente",from:"Desde",to:"Hasta",duration:"Duración",monthsAndDays:"Meses y días",
+      weeks:"Semanas",hours:"Horas",minutes:"Minutos",date:"Fecha",day:"Día",months:"meses",done:"completado",
+      daysLeftThisYear:"Días restantes este año",week:"Semana",remainingWeekends:"Fines de semana restantes",
+      dateOfBirth:"Fecha de nacimiento",yourAge:"Tu edad",nextBirthday:"Próximo cumpleaños",
+      lifetime:"Tiempo de vida",years:"años",days:"días",invalidDate:"Introduce una fecha válida.",
+      updateAvailable:"Hay una nueva versión disponible.",updateCurrent:"Estás usando la versión actual.",updateLoading:"Buscando actualizaciones...",updateError:"No se pudieron verificar las actualizaciones.",
+      currentVersion:"Versión actual",latestVersion:"Versión disponible",downloadInstall:"Descargar e instalar",
+      updateDownload:"Descargando actualización...",updateDownloadDetail:"Preparando el archivo de la nueva versión.",
+      updateInstall:"Instalando actualización...",updateInstallDetail:"Aplicando la nueva versión.",
+      updateRestart:"Reiniciando app...",updateRestartDetail:"Momento se abrirá nuevamente en un momento.",
+      updateFailed:"No se pudo descargar la actualización.",updateNoNotes:"No hay notas publicadas para esta versión.",
+      noNotifications:"No hay avisos publicados.",notificationsLoading:"Cargando notificaciones...",
+      readAll:"Leer todas",notificationPermissionDenied:"Las notificaciones del navegador fueron denegadas.",notificationUnsupported:"Este navegador no admite notificaciones.",eventReminder:"Recordatorio de evento",
+      notificationPermissionTitle:"Permitir notificaciones",notificationPermissionInfo:"Permite que el navegador te avise en los recordatorios de tus eventos.",
+      adminLogin:"Acceso administrativo",adminLoginInfo:"Inicia sesión con una cuenta autorizada como administradora.",
+      adminDenied:"Esta cuenta no tiene acceso administrativo.",adminChecking:"Verificando permisos...",
+      publishUpdate:"Publicar actualización",publishNotice:"Publicar aviso",version:"Versión",notes:"Qué cambió",downloadUrl:"URL del archivo en GitHub Pages",
+      noticeTitle:"Título del aviso",noticeMessage:"Mensaje",activeNotice:"Aviso activo",noticeExpiresAt:"Visible hasta",published:"Publicado.",adminError:"No se pudo publicar.",
+      aboutSection:"Sobre la app",aboutDescription:"Momento te ayuda a seguir fechas importantes de forma sencilla.",
+      aboutFeatureCountdown:"Sigue cuentas regresivas y tiempo transcurrido.",
+      aboutFeatureCustomize:"Personaliza eventos con emoji, color, categoría, favoritos y repetición anual.",
+      aboutFeatureLanguage:"Usa la app en portugués, inglés o español, con tema claro y oscuro.",
+      aboutFeatureAccounts:"Usa la app sin cuenta o inicia sesión para sincronizar eventos.",
+      privacySection:"Privacidad",privacyDescription:"Valoramos tu privacidad. No vendemos tus datos ni los compartimos con fines comerciales.",
+      privacyLocal:"Sin cuenta, tus eventos se guardan localmente en el navegador.",
+      privacyCloud:"Con una cuenta, los datos necesarios y tus eventos se procesan en Supabase.",
+      privacyControl:"La cuenta es opcional. Puedes salir o eliminar tu cuenta desde Configuración.",
+      versionSection:"Actualizaciones",versionCurrent:"Versión actual",
+      versionIntro:"V1.0.0 — lanzamiento inicial de Momento.",
+      versionIntroV1_1:"V1.1.0 — actualizaciones, notificaciones y área administrativa.",
+      versionIntroV1_3_7:"V1.3.7 — notificaciones temporales, español y recordatorios del navegador.",
+      versionReleaseIntro:"Esta versión incluye las actualizaciones mostradas abajo.",
+      versionNoteEvents:"Creación y organización de eventos con cuenta regresiva y tiempo transcurrido.",
+      versionNoteCustomize:"Personalización con emoji, colores, categorías, favoritos y repetición anual.",
+      versionNoteAccounts:"Cuenta opcional y sincronización de eventos.",
+      versionNoteSettings:"Configuración de idioma y tema claro/oscuro.",
+      versionNoteUpdates:"Aba de actualizaciones con descarga e instalación.",
+      versionNoteNotifications:"Notificaciones con opción Leer todas y avisos temporales.",
+      versionNoteAdmin:"Área administrativa protegida para publicar actualizaciones y avisos.",
+      versionNoteDesktopMenu:"Menú lateral en escritorio, abierto desde el logo.",
+      versionNoteTools:"Herramientas de cuenta: días entre fechas, día del año y calculadora de edad.",
+      versionNoteNotificationsRead:"Botón Leer todas para borrar el contador de notificaciones.",
+      versionNoteTemporaryNotices:"Notificaciones temporales que desaparecen a la hora elegida.",
+      versionNoteSpanish:"Soporte completo para español.",
+      versionNoteReminders:"Recordatorios del navegador el día del evento, un día antes o una semana antes.",
+      saveEventsPromptTitle:"No pierdas tus eventos",saveEventsPrompt:"Inicia sesión o crea una cuenta para no perder tus eventos.",
+      notNow:"Ahora no",loginOrSignup:"Iniciar sesión / Registrarse",login:"Iniciar sesión",signup:"Crear cuenta",
+      cloudSetup:"Sincronización en la nube",cloudSetupInfo:"El proyecto Supabase ya está configurado.",
+      createSupabaseProject:"Crear proyecto Supabase",projectUrl:"URL del proyecto Supabase",publicKey:"Clave pública",saveConfig:"Guardar configuración",
+      hostingNote:"La autenticación requiere HTTPS o localhost.",
+      databaseSetup:"Configuración de base de datos",databaseInfo:"Ejecuta este SQL en el editor de Supabase:",
+      connectedAs:"Conectado como",eventsSynced:"Tus eventos se sincronizan con tu cuenta.",syncNow:"Sincronizar ahora",logout:"Cerrar sesión",
+      email:"Correo",password:"Contraseña",authConfigNeeded:"Configura la conexión de Supabase.",
+      syncedNow:"Sincronizado · ahora",notConnected:"Inicia sesión para sincronizar eventos.",
+      deleteAccount:"Eliminar mi cuenta",deleteAccountConfirm:"¿Eliminar tu cuenta y todos los eventos de la nube?",deleteAccountError:"No se pudo eliminar la cuenta.",
+      light:"Claro",dark:"Oscuro",portuguese:"Português",englishLanguage:"English",spanish:"Español",
+      syncPending:"Aún no sincronizado",lastSynced:"Última sincronización",accountDeleted:"Cuenta eliminada.",
+      cloudSettings:"Configuración de la nube",configSaved:"Configuración guardada.",syncSuccess:"Eventos sincronizados.",syncError:"Error al sincronizar. Tus datos locales se conservaron.",
+      loginSuccess:"Sesión iniciada.",signupSuccess:"Cuenta creada. Revisa tu correo.",accountLoggedOut:"Sesión cerrada.",accountPrompt:"Inicia sesión para sincronizar eventos.",
+      invalidConfig:"Introduce una URL válida y una clave pública.",passwordMin:"La contraseña debe tener al menos 6 caracteres.",
+      authError:"No se pudo autenticar.",syncing:"Sincronizando..."
     });
     const palette = ["#cf2862","#ed78bd","#a957c9","#2478ed","#f5a000","#058f80","#e34b59","#8259df"];
     const categories = ["exam","birthday","travel","holiday","other"];
@@ -676,6 +764,7 @@
       {id:"vacation",icon:"☀",color:"#ffd66b",title:"vacationCalculator",description:"vacationCalculatorDescription",available:false}
     ];
     let lang = localStorage.getItem("momento-lang") || "pt";
+    if (!["pt","en","es"].includes(lang)) lang="pt";
     let activeFilter = "all";
     let selectedId = null;
     let selectedTool = null;
@@ -688,15 +777,18 @@
     let selectedCategory = "other";
     let sortAscending = true;
     let toastTimer;
-    const APP_VERSION = localStorage.getItem("momento-installed-version") || "1.1.0";
+    const APP_VERSION = "1.3.7";
     const UPDATE_MANIFEST_URL = "./update.json";
     let latestUpdate = undefined;
     let activeNotices = [];
+    let readNoticeIds = new Set(readStoredObject("momento-read-notices") || []);
+    let notificationTimers = new Map();
     let updateLoadError = false;
     let adminStatus = "unknown";
     let adminCheckPending = false;
     const $ = (selector) => document.querySelector(selector);
     const t = (key) => translations[lang][key] || key;
+    const localeForLang = () => ({pt:"pt-BR",en:"en-US",es:"es-ES"})[lang] || "pt-BR";
     const safeText = (value) => String(value).replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
     const accountSql = `create table if not exists public.momento_accounts (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -743,8 +835,11 @@ create table if not exists public.momento_notices (
   title text not null,
   message text not null,
   active boolean not null default true,
+  expires_at timestamptz,
   published_at timestamptz not null default now()
 );
+
+alter table public.momento_notices add column if not exists expires_at timestamptz;
 
 alter table public.momento_admins enable row level security;
 alter table public.momento_updates enable row level security;
@@ -760,7 +855,7 @@ create policy "Public reads updates"
 drop policy if exists "Public reads active notices" on public.momento_notices;
 create policy "Public reads active notices"
   on public.momento_notices for select to anon, authenticated
-  using (active = true);
+  using (active = true and (expires_at is null or expires_at > now()));
 
 create or replace function public.momento_is_admin()
 returns boolean
@@ -797,10 +892,13 @@ begin
 end;
 $function$;
 
+drop function if exists public.momento_publish_notice(text,text,boolean);
+
 create or replace function public.momento_publish_notice(
   p_title text,
   p_message text,
-  p_active boolean default true
+  p_active boolean default true,
+  p_expires_at timestamptz default null
 )
 returns void
 language plpgsql
@@ -811,8 +909,8 @@ begin
   if not public.momento_is_admin() then
     raise exception 'Admin access required';
   end if;
-  insert into public.momento_notices(title, message, active, published_at)
-  values (p_title, p_message, p_active, now());
+  insert into public.momento_notices(title, message, active, expires_at, published_at)
+  values (p_title, p_message, p_active, p_expires_at, now());
 end;
 $function$;
 
@@ -820,8 +918,8 @@ revoke all on function public.momento_is_admin() from public, anon;
 grant execute on function public.momento_is_admin() to authenticated;
 revoke all on function public.momento_publish_update(text,text,text) from public, anon;
 grant execute on function public.momento_publish_update(text,text,text) to authenticated;
-revoke all on function public.momento_publish_notice(text,text,boolean) from public, anon;
-grant execute on function public.momento_publish_notice(text,text,boolean) to authenticated;
+revoke all on function public.momento_publish_notice(text,text,boolean,timestamptz) from public, anon;
+grant execute on function public.momento_publish_notice(text,text,boolean,timestamptz) to authenticated;
 
 -- Replace admin@example.com with the administrator's account email.
 insert into public.momento_admins(user_id)
@@ -899,7 +997,7 @@ on conflict do nothing;`;
       }
       return count;
     };
-    const fmtDate = (date, options) => new Intl.DateTimeFormat(lang === "pt" ? "pt-BR" : "en-US", options).format(date);
+    const fmtDate = (date, options) => new Intl.DateTimeFormat(localeForLang(), options).format(date);
     const loadEvents = (storageKey = "momento-events") => {
       try {
         const stored = JSON.parse(localStorage.getItem(storageKey) || "[]");
@@ -1012,8 +1110,11 @@ on conflict do nothing;`;
         }
       }
       try {
-        const rows = await publicCloudRequest("/rest/v1/momento_notices?select=id,title,message,published_at&active=eq.true&order=published_at.desc");
-        activeNotices = Array.isArray(rows) ? rows : [];
+        const rows = await publicCloudRequest("/rest/v1/momento_notices?select=id,title,message,published_at,expires_at&active=eq.true&order=published_at.desc");
+        const now=Date.now();
+        activeNotices = Array.isArray(rows)
+          ? rows.filter((notice)=>!notice.expires_at || new Date(notice.expires_at).getTime()>now)
+          : [];
       } catch (error) {
         console.warn("Could not load notices:",error);
         activeNotices = [];
@@ -1023,8 +1124,81 @@ on conflict do nothing;`;
     }
     function updateNotificationBadge() {
       document.querySelectorAll(".notification-badge").forEach((badge)=>{
-        badge.textContent=String(activeNotices.length);
-        badge.classList.toggle("show",activeNotices.length>0);
+        const unread=activeNotices.filter((notice)=>!readNoticeIds.has(notice.id)).length;
+        badge.textContent=String(unread);
+        badge.classList.toggle("show",unread>0);
+      });
+    }
+    function markAllNotificationsRead() {
+      activeNotices.forEach((notice)=>readNoticeIds.add(notice.id));
+      localStorage.setItem("momento-read-notices",JSON.stringify([...readNoticeIds]));
+      updateNotificationBadge();
+      if (currentPage==="notifications") renderNotificationsPage();
+    }
+    async function requestNotificationPermission() {
+      if (!("Notification" in window)) {
+        showToast(t("notificationUnsupported"));
+        return false;
+      }
+      if (Notification.permission==="granted") return true;
+      if (Notification.permission==="denied") {
+        showToast(t("notificationPermissionDenied"));
+        return false;
+      }
+      try {
+        const permission=await Notification.requestPermission();
+        if (permission==="granted") {
+          scheduleEventReminders();
+          return true;
+        }
+        showToast(t("notificationPermissionDenied"));
+        return false;
+      } catch (error) {
+        console.error("Could not request notification permission:",error);
+        showToast(t("notificationPermissionDenied"));
+        return false;
+      }
+    }
+    function eventReminderDueDate(event, reminder) {
+      const target=tDate(event);
+      if (reminder==="today") return target;
+      if (reminder==="day") target.setDate(target.getDate()-1);
+      if (reminder==="week") target.setDate(target.getDate()-7);
+      return target;
+    }
+    function scheduleEventReminder(event, reminder) {
+      const due=eventReminderDueDate(event,reminder);
+      const key=`${event.id}:${reminder}`;
+      const sentKey=`momento-reminder-sent:${key}`;
+      const now=Date.now();
+      if (due.getTime()<=now || localStorage.getItem(sentKey)) return;
+      const delay=due.getTime()-now;
+      const maxDelay=2147483647;
+      const timer=setTimeout(()=>{
+        notificationTimers.delete(key);
+        if (delay>maxDelay) {
+          scheduleEventReminder(event,reminder);
+          return;
+        }
+        const body=reminder==="today"
+          ? `${event.name} — ${fmtDate(due,{dateStyle:"long",timeStyle:"short"})}`
+          : `${event.name} — ${t(reminder==="week"?"weekBefore":"dayBefore")}`;
+        try {
+          new Notification(t("eventReminder"),{body});
+        } catch (error) {
+          console.error("Could not display event reminder:",error);
+          return;
+        }
+        localStorage.setItem(sentKey,"true");
+      },Math.min(delay,maxDelay));
+      notificationTimers.set(key,timer);
+    }
+    function scheduleEventReminders() {
+      notificationTimers.forEach((timer)=>clearTimeout(timer));
+      notificationTimers.clear();
+      if (!("Notification" in window) || Notification.permission!=="granted") return;
+      events.forEach((event)=>{
+        if (event.reminder && event.reminder!=="none") scheduleEventReminder(event,event.reminder);
       });
     }
     function compareVersions(left, right) {
@@ -1132,10 +1306,10 @@ on conflict do nothing;`;
       if (!icon) { icon = document.createElement("link"); icon.rel = "icon"; document.head.appendChild(icon); }
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#101116"/><text x="50" y="69" font-size="62" text-anchor="middle">${emoji}</text></svg>`;
       icon.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
-      document.title = `${emoji} Momento — ${lang === "pt" ? "contagem regressiva" : "countdown"}`;
+      document.title = `${emoji} Momento — ${lang === "pt" ? "contagem regressiva" : lang === "es" ? "cuenta regresiva" : "countdown"}`;
     }
     function translatePage() {
-      document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+      document.documentElement.lang = localeForLang();
       document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
       document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
       document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); el.setAttribute("aria-label",t(el.dataset.i18nTitle)); });
@@ -1157,9 +1331,9 @@ on conflict do nothing;`;
         <span class="event-count"><strong>${days}</strong><small>${label}</small></span></button>`;
     }
     function visibleEvents() {
-      const query = $("#search").value.trim().toLocaleLowerCase(lang === "pt" ? "pt-BR" : "en-US");
+      const query = $("#search").value.trim().toLocaleLowerCase(localeForLang());
       return events.filter((event) => {
-        const matches = event.name.toLocaleLowerCase(lang === "pt" ? "pt-BR" : "en-US").includes(query);
+        const matches = event.name.toLocaleLowerCase(localeForLang()).includes(query);
         const past = isPast(event);
         return matches && (activeFilter === "all" || (activeFilter === "upcoming" && !past) || (activeFilter === "past" && past) || (activeFilter === "favorites" && event.favorite));
       }).sort((a,b) => {
@@ -1210,7 +1384,7 @@ on conflict do nothing;`;
           <div class="time-pills"><span class="time-pill">${past?t("ago"):t("in")} ${hours} ${t("hoursShort")} · ${minutes} ${t("minutesShort")} · ${seconds} ${t("secondsShort")}</span><span class="time-pill">${fmtDate(target,{weekday:"long"})}</span></div>
         </div>
         <div class="progress-card"><div class="progress-top"><span>${past?t("countup"):t("countdown")}</span><strong>${Math.round(progress)}%</strong></div><div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div><div class="progress-dates"><span>${t("starting")} · ${fmtDate(created,{day:"numeric",month:"short",year:"numeric"})}</span><span>${fmtDate(target,{day:"numeric",month:"short",year:"numeric"})}</span></div></div>
-        <div class="stats-card"><div class="stat"><strong>${elapsedHours.toLocaleString(lang==="pt"?"pt-BR":"en-US")}</strong><span>${t("hours")}</span></div><div class="stat"><strong>${weeks.replace(".",lang==="pt"?",":".")}</strong><span>${t("weeks")}</span></div><div class="stat"><strong>${weekends}</strong><span>${t("weekends")}</span></div></div>
+        <div class="stats-card"><div class="stat"><strong>${elapsedHours.toLocaleString(localeForLang())}</strong><span>${t("hours")}</span></div><div class="stat"><strong>${weeks.replace(".",lang==="pt"||lang==="es"?",":".")}</strong><span>${t("weeks")}</span></div><div class="stat"><strong>${weekends}</strong><span>${t("weekends")}</span></div></div>
         <div class="detail-actions"><button id="editButton">${t("edit")}</button><button class="delete" id="deleteButton" aria-label="${t("delete")}" title="${t("delete")}">⌫</button></div>`;
     }
     function renderDetail() {
@@ -1228,7 +1402,8 @@ on conflict do nothing;`;
       $("#pinToggle").addEventListener("click", () => toggleEvent("pinned"));
       $("#reminderToggle").addEventListener("click", () => {
         event.reminder = event.reminder === "none" ? "day" : "none";
-        saveEvents(); syncAfterChange(); render();
+        if (event.reminder!=="none") void requestNotificationPermission();
+        saveEvents(); syncAfterChange(); scheduleEventReminders(); render();
       });
     }
     function render() {
@@ -1387,11 +1562,11 @@ on conflict do nothing;`;
         const total=toolDateDiff(earlier,later);
         const parts=calendarDifference(earlier,later);
         const monthText=parts.years?`${parts.years} ${t("years")}, `:"";
-        $("#toolDurationBig").textContent=total.toLocaleString(lang==="pt"?"pt-BR":"en-US");
+        $("#toolDurationBig").textContent=total.toLocaleString(localeForLang());
         $("#toolMonthsDays").textContent=`${monthText}${parts.months} ${t("months")}, ${parts.days} ${t("days")}`;
-        $("#toolWeeks").textContent=Math.floor(total/7).toLocaleString(lang==="pt"?"pt-BR":"en-US");
-        $("#toolHours").textContent=(total*24).toLocaleString(lang==="pt"?"pt-BR":"en-US");
-        $("#toolMinutes").textContent=(total*1440).toLocaleString(lang==="pt"?"pt-BR":"en-US");
+        $("#toolWeeks").textContent=Math.floor(total/7).toLocaleString(localeForLang());
+        $("#toolHours").textContent=(total*24).toLocaleString(localeForLang());
+        $("#toolMinutes").textContent=(total*1440).toLocaleString(localeForLang());
       };
       $("#toolFrom").addEventListener("change",calculate);
       $("#toolTo").addEventListener("change",calculate);
@@ -1476,10 +1651,10 @@ on conflict do nothing;`;
           </div>
           <div class="settings-section-label">${safeText(t("lifetime"))}</div>
           <div class="tool-result-grid">
-            <div class="tool-result-row"><span>${safeText(t("days"))}</span><strong>${lifetimeDays.toLocaleString(lang==="pt"?"pt-BR":"en-US")}</strong></div>
-            <div class="tool-result-row"><span>${safeText(t("weeks"))}</span><strong>${Math.floor(lifetimeDays/7).toLocaleString(lang==="pt"?"pt-BR":"en-US")}</strong></div>
-            <div class="tool-result-row"><span>${safeText(t("hours"))}</span><strong>${(lifetimeDays*24).toLocaleString(lang==="pt"?"pt-BR":"en-US")}</strong></div>
-            <div class="tool-result-row"><span>${safeText(t("minutes"))}</span><strong>${(lifetimeDays*1440).toLocaleString(lang==="pt"?"pt-BR":"en-US")}</strong></div>
+            <div class="tool-result-row"><span>${safeText(t("days"))}</span><strong>${lifetimeDays.toLocaleString(localeForLang())}</strong></div>
+            <div class="tool-result-row"><span>${safeText(t("weeks"))}</span><strong>${Math.floor(lifetimeDays/7).toLocaleString(localeForLang())}</strong></div>
+            <div class="tool-result-row"><span>${safeText(t("hours"))}</span><strong>${(lifetimeDays*24).toLocaleString(localeForLang())}</strong></div>
+            <div class="tool-result-row"><span>${safeText(t("minutes"))}</span><strong>${(lifetimeDays*1440).toLocaleString(localeForLang())}</strong></div>
           </div>`;
       };
       $("#toolBirthDate").addEventListener("change",calculate);
@@ -1488,11 +1663,14 @@ on conflict do nothing;`;
     function renderAboutPage() {
       const features = ["aboutFeatureCountdown","aboutFeatureCustomize","aboutFeatureLanguage","aboutFeatureAccounts"];
       const isV1_1=APP_VERSION==="1.1.0";
+      const isV1_3_7=APP_VERSION==="1.3.7";
       const isV1_0=APP_VERSION==="1.0.0";
       const installedNotes=localStorage.getItem("momento-installed-release-notes") || "";
       const publishedNotes=latestUpdate?.version===APP_VERSION ? latestUpdate.notes : "";
       const dynamicNotes=(installedNotes || publishedNotes).split(/\r?\n/).map((note)=>note.trim()).filter(Boolean);
-      const fallbackNotes = isV1_1
+      const fallbackNotes = isV1_3_7
+        ? ["versionNoteNotificationsRead","versionNoteTemporaryNotices","versionNoteSpanish","versionNoteReminders","versionNoteTools"]
+        : isV1_1
         ? ["versionNoteUpdates","versionNoteNotifications","versionNoteAdmin","versionNoteDesktopMenu","versionNoteTools"]
         : ["versionNoteEvents","versionNoteCustomize","versionNoteAccounts","versionNoteSettings"];
       const list = (keys) => keys.map((key)=>`<li>${safeText(t(key))}</li>`).join("");
@@ -1514,7 +1692,7 @@ on conflict do nothing;`;
         <article class="info-section">
           <div class="info-section-heading"><span class="info-section-icon" aria-hidden="true">✦</span><h2>${safeText(t("versionSection"))}</h2></div>
           <span class="version-badge">V${safeText(APP_VERSION)}</span>
-          <p>${safeText(t(isV1_1?"versionIntroV1_1":isV1_0?"versionIntro":"versionReleaseIntro"))}</p>
+          <p>${safeText(t(isV1_3_7?"versionIntroV1_3_7":isV1_1?"versionIntroV1_1":isV1_0?"versionIntro":"versionReleaseIntro"))}</p>
           <ul>${notesMarkup}</ul>
         </article>`;
     }
@@ -1553,12 +1731,14 @@ on conflict do nothing;`;
         $("#infoContent").innerHTML=`<div class="info-status">${safeText(t("noNotifications"))}</div>`;
         return;
       }
-      $("#infoContent").innerHTML=activeNotices.map((notice)=>`
+      const unread=activeNotices.some((notice)=>!readNoticeIds.has(notice.id));
+      $("#infoContent").innerHTML=`<div class="notice-actions"><button type="button" id="readAllNotifications" ${unread?"":"disabled"}>${safeText(t("readAll"))}</button></div>`+activeNotices.map((notice)=>`
         <article class="notice-card">
           <h2>${safeText(notice.title)}</h2>
           <p>${safeText(notice.message)}</p>
           <time class="notice-date">${fmtDate(new Date(notice.published_at),{dateStyle:"medium",timeStyle:"short"})}</time>
         </article>`).join("");
+      $("#readAllNotifications").addEventListener("click",markAllNotificationsRead);
     }
     async function checkAdmin() {
       if (adminCheckPending || !session?.user?.id) return;
@@ -1615,7 +1795,7 @@ on conflict do nothing;`;
         <article class="admin-card">
           <h2>${safeText(t("publishUpdate"))}</h2>
           <form id="publishUpdateForm">
-            <div class="field"><label for="updateVersion">${safeText(t("version"))}</label><input id="updateVersion" value="1.1.0" required></div>
+            <div class="field"><label for="updateVersion">${safeText(t("version"))}</label><input id="updateVersion" value="1.3.7" required></div>
             <div class="field"><label for="updateNotes">${safeText(t("notes"))}</label><textarea id="updateNotes" required></textarea></div>
             <div class="field"><label for="updateDownloadUrl">${safeText(t("downloadUrl"))}</label><input id="updateDownloadUrl" type="text" value="./index.html" required></div>
             <button class="primary" type="submit">${safeText(t("publishUpdate"))}</button>
@@ -1626,6 +1806,7 @@ on conflict do nothing;`;
           <form id="publishNoticeForm">
             <div class="field"><label for="noticeTitle">${safeText(t("noticeTitle"))}</label><input id="noticeTitle" required></div>
             <div class="field"><label for="noticeMessage">${safeText(t("noticeMessage"))}</label><textarea id="noticeMessage" required></textarea></div>
+            <div class="field"><label for="noticeExpiresAt">${safeText(t("noticeExpiresAt"))}</label><input id="noticeExpiresAt" type="datetime-local"></div>
             <label class="switch-label"><span>${safeText(t("activeNotice"))}</span><input id="noticeActive" type="checkbox" checked></label>
             <button class="primary" type="submit">${safeText(t("publishNotice"))}</button>
           </form>
@@ -1652,7 +1833,8 @@ on conflict do nothing;`;
           await cloudRequest("/rest/v1/rpc/momento_publish_notice",{method:"POST",body:{
             p_title:$("#noticeTitle").value.trim(),
             p_message:$("#noticeMessage").value.trim(),
-            p_active:$("#noticeActive").checked
+            p_active:$("#noticeActive").checked,
+            p_expires_at:$("#noticeExpiresAt").value ? new Date($("#noticeExpiresAt").value).toISOString() : null
           }});
           await loadUpdateData();
           showToast(t("published"));
@@ -1752,12 +1934,9 @@ on conflict do nothing;`;
         <div class="settings-segment" aria-label="${t("languageLabel")}">
           <button type="button" data-language-choice="pt" class="${lang==="pt"?"active":""}" aria-pressed="${lang==="pt"}">${t("portuguese")}</button>
           <button type="button" data-language-choice="en" class="${lang==="en"?"active":""}" aria-pressed="${lang==="en"}">${t("englishLanguage")}</button>
+          <button type="button" data-language-choice="es" class="${lang==="es"?"active":""}" aria-pressed="${lang==="es"}">${t("spanish")}</button>
         </div>
-        <div class="settings-section-label">${t("promoCode")}</div>
-        <div class="settings-group">
-          <div class="settings-promo"><input type="text" disabled placeholder="${t("enterPromo")}"><button class="secondary" type="button" disabled>${t("apply")}</button></div>
-          <p class="promo-hint">${t("promoUnavailable")}</p>
-        </div>${configCard}
+        ${configCard}
         <button class="admin-link" id="adminAreaLink">${t("adminArea")}</button>`;
       const configForm=$("#cloudConfigForm");
       configForm.addEventListener("submit",(event)=>{
@@ -1910,10 +2089,11 @@ on conflict do nothing;`;
       if (!selectedId) return;
       if (!confirm(t("deleteConfirm"))) return;
       events=events.filter((event)=>event.id!==selectedId);
+      ["today","day","week"].forEach((reminder)=>localStorage.removeItem(`momento-reminder-sent:${selectedId}:${reminder}`));
       selectedId=null;
       currentPage="home";
       history.replaceState({ page:"home" }, "", `${location.pathname}${location.search}`);
-      saveEvents(); syncAfterChange(); render(); showToast(t("deleted"));
+      saveEvents(); syncAfterChange(); scheduleEventReminders(); render(); showToast(t("deleted"));
     }
     $("#eventForm").addEventListener("submit",(event)=>{
       event.preventDefault();
@@ -1928,7 +2108,12 @@ on conflict do nothing;`;
       };
       if (!entry.name || !entry.date || !entry.time) return;
       if (old) events=events.map((item)=>item.id===id?entry:item); else events.push(entry);
+      ["today","day","week"].forEach((reminder)=>localStorage.removeItem(`momento-reminder-sent:${entry.id}:${reminder}`));
       selectedId=entry.id; saveEvents(); syncAfterChange(); closeModal(); navigateToEvent(entry.id); showToast(t("saved"));
+      scheduleEventReminders();
+    });
+    $("#reminder").addEventListener("change",()=>{
+      if ($("#reminder").value!=="none") void requestNotificationPermission();
     });
     $("#emojiText").addEventListener("input",(event)=>{const emoji=event.target.value.trim();if(emoji)$("#eventEmoji").value=Array.from(emoji).slice(0,4).join("");});
     $("#newEvent").addEventListener("click",requestNewEvent);
@@ -1974,6 +2159,7 @@ on conflict do nothing;`;
     if (!selectedId) selectedId=events.find((event)=>!isPast(event))?.id || events[0]?.id || null;
     syncRoute();
     translatePage();
+    scheduleEventReminders();
     void loadUpdateData();
     setInterval(()=>{if(events.length)render();},1000);
     if (session?.user?.id) {
